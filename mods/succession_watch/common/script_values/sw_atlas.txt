@@ -1,0 +1,79 @@
+﻿# Project a county relative to the ruler's capital. Differences in squared
+# distances are linear in x and y. The two baselines use the same origin,
+# so no map image, province list or persistent game state is needed.
+sw_cordoba_delta = {
+    value = "squared_distance(title:c_cordoba)"
+    subtract = "holder.capital_county.squared_distance(title:c_cordoba)"
+}
+sw_alex_axis = {
+    value = sw_cordoba_delta
+    subtract = "squared_distance(title:c_alexandria)"
+    add = "holder.capital_county.squared_distance(title:c_alexandria)"
+}
+sw_moskva_axis = {
+    value = sw_cordoba_delta
+    subtract = "squared_distance(title:c_moskva)"
+    add = "holder.capital_county.squared_distance(title:c_moskva)"
+}
+sw_atlas_x = {
+    value = sw_alex_axis
+    divide = 5397.887
+    add = { value = sw_moskva_axis divide = 15130.266 }
+}
+sw_atlas_y = {
+    value = sw_alex_axis
+    divide = 3501.404
+    subtract = { value = sw_moskva_axis divide = 3570.406 }
+}
+sw_atlas_min_x = {
+    value = 0
+    every_held_title = {
+        limit = { tier = tier_county }
+        max = sw_atlas_x
+    }
+}
+sw_atlas_max_x = {
+    value = 0
+    every_held_title = {
+        limit = { tier = tier_county }
+        min = sw_atlas_x
+    }
+}
+sw_atlas_middle_x = {
+    value = sw_atlas_min_x
+    add = sw_atlas_max_x
+    divide = 2
+}
+sw_atlas_offset_x = {
+    value = sw_atlas_x
+    subtract = holder.sw_atlas_middle_x
+}
+
+sw_atlas_min_y = {
+    value = 0
+    every_held_title = {
+        limit = { tier = tier_county }
+        max = sw_atlas_y
+    }
+}
+sw_atlas_max_y = {
+    value = 0
+    every_held_title = {
+        limit = { tier = tier_county }
+        min = sw_atlas_y
+    }
+}
+sw_atlas_middle_y = {
+    value = sw_atlas_min_y
+    add = sw_atlas_max_y
+    divide = 2
+}
+sw_atlas_offset_y = {
+    value = sw_atlas_y
+    subtract = holder.sw_atlas_middle_y
+}
+sw_atlas_scale = {
+    value = 0.22
+    min = { value = sw_atlas_max_x subtract = sw_atlas_min_x divide = 476 }
+    min = { value = sw_atlas_max_y subtract = sw_atlas_min_y divide = 238 }
+}

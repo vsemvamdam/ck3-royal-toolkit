@@ -1,0 +1,56 @@
+﻿sw_watch_confederate = {
+    scope = character
+    is_shown = { has_realm_law = confederate_partition_succession_law }
+}
+
+sw_watch_partition = {
+    scope = character
+    is_shown = {
+        OR = {
+            has_realm_law = partition_succession_law
+            has_realm_law = high_partition_succession_law
+        }
+    }
+}
+
+sw_watch_departing = {
+    scope = character
+    saved_scopes = { beneficiary }
+    is_shown = {
+        exists = scope:beneficiary
+        OR = {
+            scope:beneficiary = {
+                is_landed = yes
+                OR = {
+                    NOT = { is_vassal_or_below_of = root }
+                    primary_title.tier >= root.primary_title.tier
+                }
+            }
+            any_held_title = {
+                tier = root.primary_title.tier
+                current_heir ?= scope:beneficiary
+            }
+        }
+    }
+}
+
+sw_watch_already_allied = {
+    scope = character
+    saved_scopes = { ally }
+    is_shown = {
+        exists = player_heir
+        exists = scope:ally
+        player_heir = { is_allied_to = scope:ally }
+    }
+}
+
+# Populate only on demand, avoiding world pulses or periodic scans.
+sw_watch_refresh_allies = {
+    scope = character
+    effect = {
+        clear_variable_list = sw_watch_allies
+        every_ally = {
+            root = { add_to_variable_list = { name = sw_watch_allies target = prev days = 90 } }
+        }
+    }
+}

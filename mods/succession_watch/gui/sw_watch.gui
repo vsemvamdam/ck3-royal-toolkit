@@ -1,0 +1,227 @@
+﻿window = {
+    name = "sw_watch_window"
+    layer = middle
+    parentanchor = top|right
+    position = { -659 66 }
+    size = { 200 39 }
+    allow_outside = yes
+    movable = no
+    datacontext = "[GetPlayer]"
+    visible = "[And3( IsGameViewOpen( 'my_realm' ), GetPlayer.IsValid, Not( IsPauseMenuShown ) )]"
+    visible_at_creation = no
+
+    state = {
+        name = _hide
+        on_finish = "[GetVariableSystem.Clear( 'sw_page' )]"
+    }
+
+    button_primary = {
+        size = { 200 39 }
+        text = "sw_open"
+        tooltip = "sw_open_tt"
+        visible = "[Not( GetVariableSystem.Exists( 'sw_page' ) )]"
+        onclick = "[AccessMyRealmWindow.ResetMapMode]"
+        onclick = "[GetVariableSystem.Set( 'bookmark', 'succession' )]"
+        onclick = "[AccessMyRealmWindow.SetActiveTab( 'bookmark_succession' )]"
+        onclick = "[GetVariableSystem.Set( 'sw_page', 'titles' )]"
+        icon = { position = { 6 8 } size = { 32 22 } texture = "gfx/interface/coat_of_arms/crown_strip_28.dds" framesize = { 32 22 } frame = "[GetPlayer.GetPrimaryTitle.GetTierFrame]" alwaystransparent = yes }
+    }
+
+    widget = {
+        name = "sw_forecast"
+        size = { 580 600 }
+        parentanchor = top|right
+        visible = "[GetVariableSystem.Exists( 'sw_page' )]"
+        using = Window_Background_Popup
+
+        button_close = {
+            position = { 530 15 }
+            size = { 32 32 }
+            onclick = "[GetVariableSystem.Clear( 'sw_page' )]"
+        }
+        widget = { position = { 20 15 } size = { 495 94 } alwaystransparent = yes background = { using = Background_Area_Dark } }
+        portrait_head_small = {
+            position = { 26 18 }
+            visible = "[GetPlayer.GetPlayerHeir.IsValid]"
+            datacontext = "[GetPlayer.GetPlayerHeir]"
+        }
+        text_single = { position = { 124 17 } size = { 382 29 } autoresize = no fontsize = 22 align = left|vcenter default_format = "#high" text = "sw_header"   }
+        text_single = { position = { 124 48 } size = { 382 27 } autoresize = no fontsize = 17 align = left|vcenter default_format = "#P" text = "sw_heir" visible = "[GetPlayer.GetPlayerHeir.IsValid]"  }
+        text_single = { position = { 124 48 } size = { 382 27 } autoresize = no fontsize = 17 align = left|vcenter default_format = "#N" text = "sw_no_heir" visible = "[Not( GetPlayer.GetPlayerHeir.IsValid )]"  }
+        text_single = { position = { 124 77 } size = { 382 26 } autoresize = no fontsize = 15 align = left|vcenter default_format = "#medium" text = "[GetPlayer.GetActiveLawInGroupWithFlag( 'succession_order_laws' ).GetName]" visible = "[GetPlayer.GetActiveLawInGroupWithFlag( 'succession_order_laws' ).IsValid]"  }
+        button_standard = {
+            position = { 20 119 } size = { 108 36 }
+            text = "sw_tab_titles"
+            down = "[GetVariableSystem.HasValue( 'sw_page', 'titles' )]"
+            onclick = "[GetVariableSystem.Set( 'sw_page', 'titles' )]"
+
+        }
+        button_standard = {
+            position = { 130 119 } size = { 86 36 }
+            text = "sw_tab_map"
+            down = "[GetVariableSystem.HasValue( 'sw_page', 'map' )]"
+            onclick = "[GetVariableSystem.Set( 'sw_page', 'map' )]"
+
+        }
+        button_standard = {
+            position = { 218 119 } size = { 120 36 }
+            text = "sw_tab_resources"
+            down = "[GetVariableSystem.HasValue( 'sw_page', 'resources' )]"
+            onclick = "[GetVariableSystem.Set( 'sw_page', 'resources' )]"
+
+        }
+        button_standard = {
+            position = { 340 119 } size = { 100 36 }
+            text = "sw_tab_allies"
+            down = "[GetVariableSystem.HasValue( 'sw_page', 'allies' )]"
+            onclick = "[GetVariableSystem.Set( 'sw_page', 'allies' )]"
+            onclick = "[GetScriptedGui( 'sw_watch_refresh_allies' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+        }
+        button_standard = {
+            position = { 442 119 } size = { 118 36 }
+            text = "sw_tab_counsel"
+            down = "[GetVariableSystem.HasValue( 'sw_page', 'counsel' )]"
+            onclick = "[GetVariableSystem.Set( 'sw_page', 'counsel' )]"
+
+        }
+        widget = { position = { 20 168 } size = { 540 400 } visible = "[GetVariableSystem.HasValue( 'sw_page', 'titles' )]"
+            widget = { position = { 0 0 } size = { 176 65 } alwaystransparent = yes background = { using = Background_Area_Dark } }
+            text_single = { position = { 5 5 } size = { 166 23 } autoresize = no fontsize = 15 align = center default_format = "#medium" text = "sw_county_key"   }
+            text_single = { position = { 5 26 } size = { 166 37 } autoresize = no fontsize = 23 align = center default_format = "#high" text = "[GetPlayer.MakeScope.ScriptValue( 'sw_kept' )|0] / [GetPlayer.MakeScope.ScriptValue( 'sw_counties' )|0]"   }
+            widget = { position = { 182 0 } size = { 176 65 } alwaystransparent = yes background = { using = Background_Area_Dark } }
+            text_single = { position = { 187 5 } size = { 166 23 } autoresize = no fontsize = 15 align = center default_format = "#medium" text = "sw_lost_key"   }
+            text_single = { position = { 187 26 } size = { 166 37 } autoresize = no fontsize = 23 align = center default_format = "#high" text = "[AccessMyRealmWindow.GetNumTitlesLost]"   }
+            widget = { position = { 364 0 } size = { 176 65 } alwaystransparent = yes background = { using = Background_Area_Dark } }
+            text_single = { position = { 369 5 } size = { 166 23 } autoresize = no fontsize = 15 align = center default_format = "#medium" text = "sw_risk_key"   }
+            text_single = { position = { 369 26 } size = { 166 37 } autoresize = no fontsize = 23 align = center default_format = "#high" text = "[GetPlayer.MakeScope.ScriptValue( 'sw_exposed' )|0] / [GetPlayer.MakeScope.ScriptValue( 'sw_ally_count' )|0]"   }
+            text_single = { position = { 7 70 } size = { 318 25 } autoresize = no fontsize = 15 align = left|vcenter default_format = "#high" text = "sw_title_key"   }
+            text_single = { position = { 324 70 } size = { 178 25 } autoresize = no fontsize = 15 align = right|vcenter default_format = "#high" text = "sw_result_key"   }
+            scrollbox = { position = { 0 98 } size = { 540 253 } blockoverride "scrollbox_content" { vbox = { layoutpolicy_horizontal = expanding spacing = 3
+                        vbox = {
+                            layoutpolicy_horizontal = expanding
+                            spacing = 3
+                            datamodel = "[GetPlayer.GetTitles]"
+                            item = {
+                                widget = {
+                                    size = { 510 50 }
+                                    visible = "[Not( Title.IsBarony )]"
+                                    background = { using = Background_Area_Dark }
+                                    coa_title_tiny_crown = { position = { 7 9 } }
+                                    text_single = { position = { 51 0 } size = { 285 26 } autoresize = no fontsize = 17 align = left|vcenter default_format = "#high" text = "[Title.GetNameNoTooltip|U]"   }
+                                    text_single = { position = { 51 25 } size = { 285 23 } autoresize = no fontsize = 15 align = left|vcenter default_format = "#medium" text = "[Title.GetHeir.GetTitledFirstNameNoTooltip]" visible = "[Title.GetHeir.IsValid]"  }
+                                    text_single = { position = { 51 25 } size = { 285 23 } autoresize = no fontsize = 15 align = left|vcenter default_format = "#medium" text = "sw_unassigned" visible = "[Not( Title.GetHeir.IsValid )]"  }
+                                    text_single = { position = { 334 10 } size = { 164 30 } autoresize = no fontsize = 15 align = right|vcenter default_format = "#P" text = "sw_held" visible = "[And( And( Title.GetHeir.IsValid, GetPlayer.GetPlayerHeir.IsValid ), ObjectsEqual( Title.GetHeir.Self, GetPlayer.GetPlayerHeir ) )]" tooltip = "sw_held_tt" }
+                                    widget = {
+                                        position = { 334 10 } size = { 164 30 }
+                                        visible = "[And( And( Title.GetHeir.IsValid, GetPlayer.GetPlayerHeir.IsValid ), Not( ObjectsEqual( Title.GetHeir.Self, GetPlayer.GetPlayerHeir ) ) )]"
+                                        text_single = { position = { 0 0 } size = { 164 30 } autoresize = no fontsize = 15 align = right|vcenter default_format = "#N" text = "[SelectLocalization( ObjectsEqual( Title.Self, GetPlayer.GetPrimaryTitle ), 'sw_crown_loss', 'sw_peer' )]" visible = "[GreaterThanOrEqualTo_int32( Title.GetTierFrame, GetPlayer.GetPrimaryTitle.GetTierFrame )]" tooltip = "[SelectLocalization( ObjectsEqual( Title.Self, GetPlayer.GetPrimaryTitle ), 'sw_crown_loss_tt', 'sw_peer_tt' )]" }
+                                        widget = {
+                                            size = { 164 30 }
+                                            visible = "[Not( GreaterThanOrEqualTo_int32( Title.GetTierFrame, GetPlayer.GetPrimaryTitle.GetTierFrame ) )]"
+                                            text_single = { position = { 0 0 } size = { 164 30 } autoresize = no fontsize = 15 align = right|vcenter default_format = "#N" text = "sw_leaves" visible = "[GetScriptedGui( 'sw_watch_departing' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'beneficiary', Title.GetHeir.MakeScope ).End )]" tooltip = "sw_leaves_tt" }
+                                            text_single = { position = { 0 0 } size = { 164 30 } autoresize = no fontsize = 15 align = right|vcenter default_format = "#mixed_value" text = "[SelectLocalization( And( GetPlayer.GetPlayerHeir.IsValid, Not( ObjectsEqual( GetPlayer.GetPrimaryTitle.GetHeir, GetPlayer.GetPlayerHeir ) ) ), 'sw_liege_unclear', 'sw_vassal' )]" visible = "[Not( GetScriptedGui( 'sw_watch_departing' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'beneficiary', Title.GetHeir.MakeScope ).End ) )]" tooltip = "[SelectLocalization( And( GetPlayer.GetPlayerHeir.IsValid, Not( ObjectsEqual( GetPlayer.GetPrimaryTitle.GetHeir, GetPlayer.GetPlayerHeir ) ) ), 'sw_liege_unclear_tt', 'sw_vassal_tt' )]" }
+                                        }
+                                    }
+                                    text_single = { position = { 334 10 } size = { 164 30 } autoresize = no fontsize = 15 align = right|vcenter default_format = "#medium" text = "sw_review" visible = "[Not( And( Title.GetHeir.IsValid, GetPlayer.GetPlayerHeir.IsValid ) )]"  }
+                                }
+                            }
+                        }
+                        vbox = {
+                            layoutpolicy_horizontal = expanding
+                            datamodel = "[AccessMyRealmWindow.GetTitleSuccession]"
+                            item = {
+                                vbox = {
+                                    datamodel = "[TitleSuccessionItem.GetPartitionTitles]"
+                                    layoutpolicy_horizontal = expanding
+                                    item = {
+                                        widget = {
+                                            datacontext = "[TitleItem.GetTitle]"
+                                            size = { 510 52 }
+                                            visible = "[Not( Title.HasHolder )]"
+                                            background = { using = Background_Area_Dark }
+                                            coa_title_tiny_crown = { position = { 7 10 } }
+                                            text_single = { position = { 51 0 } size = { 285 26 } autoresize = no fontsize = 17 align = left|vcenter default_format = "#high" text = "[Title.GetNameNoTooltip|U]"   }
+                                            text_single = { position = { 51 25 } size = { 285 23 } autoresize = no fontsize = 15 align = left|vcenter default_format = "#medium" text = "[TitleSuccessionItem.GetHeir.GetTitledFirstNameNoTooltip]"   }
+                                            text_single = { position = { 334 10 } size = { 164 30 } autoresize = no fontsize = 15 align = right|vcenter default_format = "#N" text = "sw_new_peer" visible = "[GreaterThanOrEqualTo_int32( Title.GetTierFrame, GetPlayer.GetPrimaryTitle.GetTierFrame )]" tooltip = "sw_new_tt" }
+                                            text_single = { position = { 334 10 } size = { 164 30 } autoresize = no fontsize = 15 align = right|vcenter default_format = "#mixed_value" text = "sw_new_lower" visible = "[Not( GreaterThanOrEqualTo_int32( Title.GetTierFrame, GetPlayer.GetPrimaryTitle.GetTierFrame ) )]" tooltip = "sw_new_tt" }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } } }
+            text_multi = { position = { 5 358 } size = { 528 46 } autoresize = no fontsize = 15 default_format = "#medium" text = "sw_title_note"  }
+        }
+        widget = { position = { 20 168 } size = { 540 400 } visible = "[GetVariableSystem.HasValue( 'sw_page', 'resources' )]"
+            text_single = { position = { 6 0 } size = { 530 30 } autoresize = no fontsize = 19 align = left|vcenter default_format = "#high" text = "sw_resources_head"   }
+            text_single = { position = { 145 37 } size = { 114 26 } autoresize = no fontsize = 15 align = center default_format = "#medium" text = "sw_current"   }
+            text_single = { position = { 266 37 } size = { 114 26 } autoresize = no fontsize = 15 align = center default_format = "#medium" text = "sw_direct_loss"   }
+            text_single = { position = { 395 37 } size = { 135 26 } autoresize = no fontsize = 15 align = center default_format = "#medium" text = "[SelectLocalization( And( GetPlayer.GetPlayerHeir.IsValid, Not( ObjectsEqual( GetPlayer.GetPrimaryTitle.GetHeir, GetPlayer.GetPlayerHeir ) ) ), 'sw_seats', 'sw_estimate' )]"   }
+            widget = { position = { 0 67 } size = { 540 55 } alwaystransparent = yes background = { using = Background_Area_Dark } }
+            text_single = { position = { 9 67 } size = { 135 55 } autoresize = no fontsize = 16 align = left|vcenter default_format = "#high" text = "sw_gold"   }
+            text_single = { position = { 145 67 } size = { 114 55 } autoresize = no fontsize = 20 align = center default_format = "#high" text = "[GetPlayer.GetTotalIncome|1]"   }
+            text_single = { position = { 266 67 } size = { 114 55 } autoresize = no fontsize = 20 align = center default_format = "#N" text = "[GetPlayer.MakeScope.ScriptValue( 'sw_tax_change' )|1]" visible = "[GetPlayer.GetPlayerHeir.IsValid]"  }
+            text_single = { position = { 395 67 } size = { 135 55 } autoresize = no fontsize = 20 align = center default_format = "#P" text = "[Select_CFixedPoint( And( GetPlayer.GetPlayerHeir.IsValid, Not( ObjectsEqual( GetPlayer.GetPrimaryTitle.GetHeir, GetPlayer.GetPlayerHeir ) ) ), GetPlayer.MakeScope.ScriptValue( 'sw_retained_tax' ), Max_CFixedPoint( '(CFixedPoint)0', Subtract_CFixedPoint( GetPlayer.GetTotalIncome, GetPlayer.MakeScope.ScriptValue( 'sw_tax_change' ) ) ) )|1]" visible = "[GetPlayer.GetPlayerHeir.IsValid]"  }
+            widget = { position = { 0 128 } size = { 540 55 } alwaystransparent = yes background = { using = Background_Area_Dark } }
+            text_single = { position = { 9 128 } size = { 135 55 } autoresize = no fontsize = 16 align = left|vcenter default_format = "#high" text = "sw_army"   }
+            text_single = { position = { 145 128 } size = { 114 55 } autoresize = no fontsize = 20 align = center default_format = "#high" text = "[GetPlayer.MakeScope.ScriptValue( 'sw_troops' )|0]"   }
+            text_single = { position = { 266 128 } size = { 114 55 } autoresize = no fontsize = 20 align = center default_format = "#N" text = "[GetPlayer.MakeScope.ScriptValue( 'sw_levy_change' )|0]" visible = "[GetPlayer.GetPlayerHeir.IsValid]"  }
+            text_single = { position = { 395 128 } size = { 135 55 } autoresize = no fontsize = 20 align = center default_format = "#P" text = "[Select_CFixedPoint( And( GetPlayer.GetPlayerHeir.IsValid, Not( ObjectsEqual( GetPlayer.GetPrimaryTitle.GetHeir, GetPlayer.GetPlayerHeir ) ) ), GetPlayer.MakeScope.ScriptValue( 'sw_retained_levy' ), GetPlayer.MakeScope.ScriptValue( 'sw_net_troops' ) )|0]" visible = "[GetPlayer.GetPlayerHeir.IsValid]"  }
+            text_single = { position = { 6 192 } size = { 527 28 } autoresize = no fontsize = 17 align = left|vcenter default_format = "#high" text = "sw_kept_note" visible = "[GetPlayer.GetPlayerHeir.IsValid]"  }
+            text_single = { position = { 6 192 } size = { 527 28 } autoresize = no fontsize = 17 align = left|vcenter default_format = "#N" text = "sw_no_heir" visible = "[Not(GetPlayer.GetPlayerHeir.IsValid)]"  }
+            text_multi = { position = { 6 225 } size = { 524 69 } autoresize = no fontsize = 15 default_format = "#medium" text = "[SelectLocalization( And( GetPlayer.GetPlayerHeir.IsValid, Not( ObjectsEqual( GetPlayer.GetPrimaryTitle.GetHeir, GetPlayer.GetPlayerHeir ) ) ), 'sw_seats_method', 'sw_resource_method' )]"  }
+            widget = { position = { 0 301 } size = { 540 96 } alwaystransparent = yes background = { using = Background_Area } }
+            text_multi = { position = { 12 311 } size = { 516 83 } autoresize = no fontsize = 15 default_format = "#medium" text = "[SelectLocalization( And( GetPlayer.GetPlayerHeir.IsValid, Not( ObjectsEqual( GetPlayer.GetPrimaryTitle.GetHeir, GetPlayer.GetPlayerHeir ) ) ), 'sw_seats_note', 'sw_resource_note' )]"  }
+        }
+        widget = { position = { 20 168 } size = { 540 400 } visible = "[GetVariableSystem.HasValue( 'sw_page', 'allies' )]"
+            widget = { position = { 0 0 } size = { 266 65 } alwaystransparent = yes background = { using = Background_Area_Dark } }
+            text_single = { position = { 5 5 } size = { 256 23 } autoresize = no fontsize = 15 align = center default_format = "#medium" text = "sw_allies_count"   }
+            text_single = { position = { 5 26 } size = { 256 37 } autoresize = no fontsize = 23 align = center default_format = "#high" text = "[GetPlayer.MakeScope.ScriptValue( 'sw_ally_count' )|0]"   }
+            widget = { position = { 274 0 } size = { 266 65 } alwaystransparent = yes background = { using = Background_Area_Dark } }
+            text_single = { position = { 279 5 } size = { 256 23 } autoresize = no fontsize = 15 align = center default_format = "#medium" text = "sw_ally_danger"   }
+            text_single = { position = { 279 26 } size = { 256 37 } autoresize = no fontsize = 23 align = center default_format = "#high" text = "[GetPlayer.MakeScope.ScriptValue( 'sw_exposed' )|0]"   }
+            text_multi = { position = { 6 74 } size = { 527 64 } autoresize = no fontsize = 15 default_format = "#medium" text = "sw_allies_note"  }
+            scrollbox = { position = { 0 138 } size = { 540 185 } blockoverride "scrollbox_content" { vbox = {
+                        datamodel = "[GetPlayer.MakeScope.GetList( 'sw_watch_allies' )]"
+                        layoutpolicy_horizontal = expanding
+                        spacing = 4
+                        item = {
+                            widget = {
+                                datacontext = "[Scope.Char]"
+                                size = { 510 58 }
+                                visible = "[Character.IsValid]"
+                                background = { using = Background_Area_Dark }
+                                coa_title_tiny_crown = { datacontext = "[Character.GetPrimaryTitle]" position = { 8 12 } visible = "[Character.HasLandedTitles]" }
+                                text_single = { position = { 55 3 } size = { 261 26 } autoresize = no fontsize = 17 align = left|vcenter default_format = "#high" text = "[Character.GetTitledFirstNameNoTooltip]"   }
+                                text_single = { position = { 55 29 } size = { 261 23 } autoresize = no fontsize = 15 align = left|vcenter default_format = "#medium" text = "[Character.GetPrimaryTitle.GetNameNoTooltip]" visible = "[Character.HasLandedTitles]"  }
+                                text_single = { position = { 319 4 } size = { 180 25 } autoresize = no fontsize = 15 align = right|vcenter default_format = "#P" text = "sw_ally_bound" visible = "[GetScriptedGui( 'sw_watch_already_allied' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'ally', Character.MakeScope ).End )]"  }
+                                text_single = { position = { 319 4 } size = { 180 25 } autoresize = no fontsize = 15 align = right|vcenter default_format = "#mixed_value" text = "sw_ally_review" visible = "[Not( GetScriptedGui( 'sw_watch_already_allied' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'ally', Character.MakeScope ).End ) )]"  }
+                                text_single = { position = { 319 29 } size = { 180 23 } autoresize = no fontsize = 15 align = right|vcenter default_format = "#medium" text = "[Character.GetMilitaryStrengthText]"   }
+                            }
+                        }
+                    } } }
+            text_single = { position = { 5 181 } size = { 527 35 } autoresize = no fontsize = 17 align = center default_format = "#high" text = "sw_none" visible = "[Not( DataModelHasItems( GetPlayer.MakeScope.GetList( 'sw_watch_allies' ) ) )]"  }
+            widget = { position = { 0 332 } size = { 540 66 } alwaystransparent = yes background = { using = Background_Area } }
+            text_multi = { position = { 11 340 } size = { 516 54 } autoresize = no fontsize = 15 default_format = "#medium" text = "sw_allies_refresh"  }
+        }
+        widget = { position = { 20 168 } size = { 540 400 } visible = "[GetVariableSystem.HasValue( 'sw_page', 'counsel' )]"
+            widget = { position = { 0 0 } size = { 540 120 } alwaystransparent = yes background = { using = Background_Area_Dark } }
+            text_single = { position = { 12 5 } size = { 512 28 } autoresize = no fontsize = 18 align = left|vcenter default_format = "#high" text = "sw_rule"   }
+            text_multi = { position = { 12 36 } size = { 512 81 } autoresize = no fontsize = 15 default_format = "#medium" text = "sw_confederate" visible = "[GetScriptedGui( 'sw_watch_confederate' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" }
+            text_multi = { position = { 12 36 } size = { 512 81 } autoresize = no fontsize = 15 default_format = "#medium" text = "sw_partition" visible = "[GetScriptedGui( 'sw_watch_partition' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" }
+            text_multi = { position = { 12 36 } size = { 512 81 } autoresize = no fontsize = 15 default_format = "#medium" text = "sw_otherlaw" visible = "[Nor( GetScriptedGui( 'sw_watch_partition' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui( 'sw_watch_confederate' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" }
+            widget = { position = { 0 128 } size = { 540 122 } alwaystransparent = yes background = { using = Background_Area_Dark } }
+            text_single = { position = { 12 133 } size = { 512 28 } autoresize = no fontsize = 18 align = left|vcenter default_format = "#high" text = "sw_step"   }
+            text_multi = { position = { 12 164 } size = { 512 85 } autoresize = no fontsize = 15 default_format = "#medium" text = "sw_top_rank" visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue( 'sw_equal_rank' ), '(CFixedPoint)0' )]" }
+            text_multi = { position = { 12 164 } size = { 512 85 } autoresize = no fontsize = 15 default_format = "#medium" text = "sw_regular" visible = "[And( GetPlayer.GetPlayerHeir.IsValid, EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue( 'sw_equal_rank' ), '(CFixedPoint)0' ) )]" }
+            text_multi = { position = { 12 164 } size = { 512 85 } autoresize = no fontsize = 15 default_format = "#medium" text = "sw_no_heir_advice" visible = "[Not(GetPlayer.GetPlayerHeir.IsValid)]" }
+            widget = { position = { 0 258 } size = { 540 139 } alwaystransparent = yes background = { using = Background_Area } }
+            text_single = { position = { 12 264 } size = { 512 28 } autoresize = no fontsize = 18 align = left|vcenter default_format = "#high" text = "sw_after_birth"   }
+            text_multi = { position = { 12 297 } size = { 512 92 } autoresize = no fontsize = 15 default_format = "#medium" text = "sw_birth_note"  }
+        }
+        sw_map_body = {
+            position = { 20 168 }
+            visible = "[GetVariableSystem.HasValue( 'sw_page', 'map' )]"
+        }
+    }
+}

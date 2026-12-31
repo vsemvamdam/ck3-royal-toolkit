@@ -1,0 +1,6 @@
+﻿l_russian:
+ sw_map_heading: "Раздел личных графств"
+ sw_map_n: "С"
+ sw_map_legend: "#P Ваш наследник#!    #mixed_value Другой наследник#!    #N Риск отделения#!    #weak Нет данных#!"
+ sw_map_guide: "Щёлкните по гербу на схеме, чтобы найти графство на карте."
+ sw_map_tooltip: "#T [Title.GetNameNoTooltip|U]#!\n[Title.GetHeir.GetUINameNoTooltip]\n#I Показать графство на карте#!"

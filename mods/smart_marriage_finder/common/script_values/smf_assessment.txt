@@ -1,0 +1,20 @@
+﻿## The alliance and claim indicators belong to the actual proposal list, so
+## those components are added in the UI instead of inferred from a family tree.
+smf_skill_points = {
+    value = sum_of_all_skills_value
+    max = 50
+}
+
+smf_trait_points = {
+    value = 0
+    if = { limit = { num_of_good_genetic_traits > 0 } add = 15 }
+    if = { limit = { num_of_bad_genetic_traits > 0 } subtract = 10 }
+}
+
+smf_individual_points = {
+    value = smf_skill_points
+    add = smf_trait_points
+}
+
+smf_good_traits = { value = num_of_good_genetic_traits }
+smf_bad_traits = { value = num_of_bad_genetic_traits }

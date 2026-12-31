@@ -1,0 +1,57 @@
+[h1]One crown today. How many tomorrow?[/h1]
+Your eldest will inherit the kingdom. Your second child gets a duchy. Will they swear fealty to the new ruler or take half the realm with them?
+
+[b]Succession Watch[/b] opens a report beside the ordinary succession panel. Review the division before you grant land, change a law or spend gold on a holding your next ruler may never see.
+
+[h2]Open the report[/h2]
+Enable the mod in your playset. As a landed ruler, open [b]Realm (F2)[/b] and click [b]Succession Watch[/b] to the left of the panel.
+
+[list]
+[*][b]Titles[/b] shows the recipient of each personal title from county rank up. Green marks your player heir, amber a likely vassal and red a possible split. Hover over a result to see why.
+[*][b]Map[/b] plots the counties you hold personally. Click a marker to centre the game map on that county. Vassal lands are outside this view, and nearby markers can overlap.
+[*][b]Resources[/b] estimates how much income and military strength you stand to lose.
+[*][b]Allies[/b] flags allies who lack a separate pact with your heir. Some may agree to renew. Click the tab again to refresh the list. Entries expire after 90 in-game days.
+[*][b]Advice[/b] explains your current succession law and suggests what to check before acting.
+[/list]
+
+If a newborn stands to inherit, you’ll receive a notice three in-game days after the birth.
+
+[h2]Reading the forecast[/h2]
+The estimate subtracts taxes and building levies in departing county capitals from your current gross monthly income and maximum troops. Vassal contributions, expenses, the heir’s existing lands, ruler skills and new titles can change the final totals.
+
+If your main title goes to somebody else, the last column counts only the current tax and building levies of county capitals your heir keeps. Your old vassals may serve another ruler.
+
+Under Confederate Partition, a new title may appear at succession. Check the shields on the right. Elections, appointments and title-specific laws can also change the outcome. Succession Watch leaves the rules untouched.
+
+[b]CK3 1.21.x · Single-player · English and Russian · No required DLC[/b]
+Large UI scales or mods that reposition the Realm panel may cause overlap.
+
+[hr][/hr]
+
+[h1]Сегодня одна корона. А завтра?[/h1]
+Старшему достанется королевство, младшему — герцогство. Присягнёт ли он новому правителю или заберёт с собой половину державы?
+
+[b]Succession Watch[/b] открывает прогноз рядом с обычной вкладкой наследования. Загляните туда до того, как пожаловать землю, изменить закон или вложить золото во владение, которое может уйти другой ветви семьи.
+
+[h2]Как открыть прогноз[/h2]
+Включите мод в игровом наборе. Играя за правителя с землёй, откройте [b]«Держава» (F2)[/b] и нажмите [b]«Наследование»[/b] слева от окна.
+
+[list]
+[*][b]Титулы[/b] показывают, кому достанется каждый личный титул от графства и выше. Зелёным отмечен игровой наследник, жёлтым — вероятный вассал, красным — риск отделения. Наведите курсор на итог, чтобы узнать причину.
+[*][b]Карта[/b] показывает ваши личные графства. Нажмите на метку, чтобы найти графство на игровой карте. Земли вассалов сюда не входят. Метки соседних графств могут перекрываться.
+[*][b]Ресурсы[/b] позволяют оценить возможную убыль доходов и войск.
+[*][b]Союзы[/b] отмечают союзников без отдельного договора с наследником. Некоторые согласятся заключить союз заново. Для обновления нажмите на вкладку ещё раз. Записи хранятся 90 игровых дней.
+[*][b]Советы[/b] объясняют действующий закон наследования и подсказывают, что проверить перед принятием решения.
+[/list]
+
+Если новорождённый претендует на наследство, через три игровых дня после рождения появится уведомление.
+
+[h2]Как читать прогноз[/h2]
+Из текущего валового месячного дохода и максимума войск вычитаются налоги и ополчение от зданий в столицах уходящих графств. Взносы вассалов, расходы, земли наследника, навыки правителя и новые титулы могут изменить итог.
+
+Если основной титул получает другой персонаж, последний столбец учитывает только текущие налоги и ополчение от зданий в столицах сохраняемых графств. Прежние вассалы могут перейти к новому сюзерену.
+
+При конфедеративном разделении в момент наследования может возникнуть новый титул. Проверьте гербы справа. Выборы, назначения и особые законы титулов тоже влияют на результат. Мод сохраняет правила наследования.
+
+[b]CK3 1.21.x · Одиночная игра · Английский и русский · Без обязательных DLC[/b]
+При крупном масштабе интерфейса или изменённом расположении окна державы возможно наложение панелей.

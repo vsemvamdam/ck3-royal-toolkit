@@ -1,0 +1,135 @@
+﻿# Count only personal counties. A partition can pass several titles to one heir.
+sw_counties = {
+    value = 0
+    every_held_title = {
+        limit = { tier = tier_county }
+        add = 1
+    }
+}
+
+sw_kept = {
+    value = 0
+    if = {
+        limit = { exists = player_heir }
+        every_held_title = {
+            limit = {
+                tier = tier_county
+                current_heir ?= root.player_heir
+            }
+            add = 1
+        }
+    }
+}
+
+sw_equal_rank = {
+    value = 0
+    if = {
+        limit = { exists = player_heir exists = primary_title }
+        every_held_title = {
+            limit = {
+                tier = root.primary_title.tier
+                exists = current_heir
+                NOT = { current_heir ?= root.player_heir }
+            }
+            add = 1
+        }
+    }
+}
+
+sw_ally_count = {
+    value = 0
+    every_ally = { add = 1 }
+}
+
+sw_exposed = {
+    value = 0
+    every_ally = {
+        limit = {
+            OR = {
+                NOT = { exists = root.player_heir }
+                this = root.player_heir
+                NOT = { is_allied_to = root.player_heir }
+            }
+        }
+        add = 1
+    }
+}
+
+sw_troops = { value = max_military_strength }
+
+# Direct losses model. Keep everything except the output of departing county seats.
+sw_tax_change = {
+    value = 0
+    if = {
+        limit = { exists = player_heir }
+        every_held_title = {
+            limit = {
+                tier = tier_county
+                exists = title_province
+                exists = current_heir
+                NOT = { current_heir ?= root.player_heir }
+            }
+            add = title_province.total_monthly_tax_income
+        }
+    }
+}
+
+sw_levy_change = {
+    value = 0
+    if = {
+        limit = { exists = player_heir }
+        every_held_title = {
+            limit = {
+                tier = tier_county
+                exists = title_province
+                exists = current_heir
+                NOT = { current_heir ?= root.player_heir }
+            }
+            add = title_province.building_levies
+        }
+    }
+}
+
+sw_net_troops = {
+    value = max_military_strength
+    subtract = sw_levy_change
+    min = 0
+}
+sw_net_troops = {
+    value = max_military_strength
+    subtract = sw_levy_change
+    min = 0
+}
+
+# When the main title passes out of the player's hands, the old realm's
+# vassal contributions cannot be counted as part of the heir's resources.
+
+sw_retained_tax = {
+    value = 0
+    if = {
+        limit = { exists = player_heir }
+        every_held_title = {
+            limit = {
+                tier = tier_county
+                exists = title_province
+                current_heir ?= root.player_heir
+            }
+            add = title_province.total_monthly_tax_income
+        }
+    }
+}
+
+sw_retained_levy = {
+    value = 0
+    if = {
+        limit = { exists = player_heir }
+        every_held_title = {
+            limit = {
+                tier = tier_county
+                exists = title_province
+                current_heir ?= root.player_heir
+            }
+            add = title_province.building_levies
+        }
+    }
+}

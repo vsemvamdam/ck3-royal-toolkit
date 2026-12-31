@@ -1,0 +1,712 @@
+﻿## Smart Marriage Finder
+## Only the window is replaced. Population, eligibility, sorting, permissions
+## and the actual exchange of offers stay with CK3's matching service.
+
+types Smf {
+    type smf_focus_filter = hbox {
+        layoutpolicy_horizontal = expanding
+        margin = { 12 3 }
+        spacing = 8
+
+        background = { using = Background_Area_Dark }
+        text_single = {
+            layoutpolicy_horizontal = expanding
+            autoresize = no
+            align = nobaseline
+            block "smf_focus_hint" {}
+        }
+        dropdown_sort_characterlist = {
+            name = "smf_goal_filter"
+            datamodel = "[CharacterListFilter.GetOptions]"
+            onselectionchanged = "[CharacterListFilter.SetCurrentFilterFromIndex]"
+            selectedindex = "[CharacterListFilter.GetCurrentFilterIndex]"
+            blockoverride "text_button_drop" {
+                text = "[CharacterListFilterOption.GetName]"
+                tooltip = "[CharacterListFilterOption.GetDescription]"
+            }
+        }
+    }
+
+    type smf_row = widget {
+        datacontext = "[CharacterListItem.GetCharacter]"
+        size = { 630 137 }
+
+        widget_character_list_item = {
+            size = { 630 108 }
+            blockoverride "divider" {}
+            blockoverride "horizontal_slots" { maxhorizontalslots = 6 }
+            blockoverride "bottom_middle_box" {
+                icon = {
+                    size = { 32 32 }
+                    texture = "[Character.GetRite.GetIcon]"
+                    datacontext = "[Character.GetRite]"
+                    tooltipwidget = { rite_tooltip = {} }
+                }
+                text_single = {
+                    max_width = 95
+                    datacontext = "[Character.GetCulture]"
+                    text = "CULTURE_LISTS_WINDOW"
+                    tooltipwidget = { culture_tooltip = {} }
+                }
+                hbox = {
+                    datamodel = "[CharacterListItem.GetOtherCharacterItems]"
+                    spacing = 2
+                    item = {
+                        hbox = {
+                            tooltip = "smf_ally_tip"
+                            icon = {
+                                size = { 23 23 }
+                                texture = "gfx/interface/icons/icon_soldier.dds"
+                            }
+                            text_single = {
+                                text = "[Character.GetMilitaryStrengthText]"
+                                align = nobaseline
+                                max_width = 57
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        ## Keep each score tied to the list item. Recycled rows need no state.
+        widget = {
+            size = { 630 28 }
+            position = { 0 106 }
+            background = { using = Background_Area_Dark }
+            widget = {
+                size = { 86 28 }
+                tooltip = "smf_score_tip"
+                background = {
+                    using = Status_Good
+                    visible = "[GreaterThanOrEqualTo_int32( Max_int32( '(int32)0', Add_int32( FixedPointToInt( Character.MakeScope.ScriptValue( 'smf_individual_points' ) ), Add_int32( Select_int32( DataModelHasItems( CharacterListItem.GetOtherCharacterItems ), '(int32)20', '(int32)0' ), Select_int32( DataModelHasItems( CharacterListItem.GetTitleItems ), '(int32)15', '(int32)0' ) ) ) ), '(int32)65' )]"
+                    alpha = 0.8
+                }
+                text_single = {
+                    parentanchor = center
+                    align = center
+                    default_format = "#high"
+                    raw_text = "[Max_int32( '(int32)0', Add_int32( FixedPointToInt( Character.MakeScope.ScriptValue( 'smf_individual_points' ) ), Add_int32( Select_int32( DataModelHasItems( CharacterListItem.GetOtherCharacterItems ), '(int32)20', '(int32)0' ), Select_int32( DataModelHasItems( CharacterListItem.GetTitleItems ), '(int32)15', '(int32)0' ) ) ) )] / 100"
+                    alwaystransparent = yes
+                }
+            }
+            text_single = {
+                position = { 101 0 }
+                parentanchor = vcenter
+                visible = "[GetVariableSystem.HasValue( 'smf_focus', 'overview' )]"
+                text = "smf_row_overview"
+                tooltip = "smf_score_tip"
+                max_width = 487
+                align = nobaseline
+            }
+            text_single = {
+                position = { 101 0 }
+                parentanchor = vcenter
+                visible = "[GetVariableSystem.HasValue( 'smf_focus', 'alliances' )]"
+                text = "smf_row_alliances"
+                tooltip = "smf_score_tip"
+                max_width = 487
+                align = nobaseline
+            }
+            text_single = {
+                position = { 101 0 }
+                parentanchor = vcenter
+                visible = "[GetVariableSystem.HasValue( 'smf_focus', 'legacy' )]"
+                text = "smf_row_legacy"
+                tooltip = "smf_score_tip"
+                max_width = 487
+                align = nobaseline
+            }
+            text_single = {
+                position = { 101 0 }
+                parentanchor = vcenter
+                visible = "[GetVariableSystem.HasValue( 'smf_focus', 'council' )]"
+                text = "smf_row_council"
+                tooltip = "smf_score_tip"
+                max_width = 487
+                align = nobaseline
+            }
+            text_single = {
+                position = { 101 0 }
+                parentanchor = vcenter
+                visible = "[GetVariableSystem.HasValue( 'smf_focus', 'claims' )]"
+                text = "smf_row_claims"
+                tooltip = "smf_score_tip"
+                max_width = 487
+                align = nobaseline
+            }
+            button_pin = {
+                position = { -6 0 }
+                size = { 25 25 }
+                parentanchor = right|vcenter
+                visible = "[Nor( Character.IsPinned, Character.IsLocalPlayer )]"
+                onclick = "[Character.ToggleCharacterPinned]"
+                tooltip = "smf_pin"
+            }
+            button_unpin = {
+                position = { -6 0 }
+                size = { 25 25 }
+                parentanchor = right|vcenter
+                visible = "[Character.IsPinned]"
+                onclick = "[Character.ToggleCharacterPinned]"
+                tooltip = "smf_unpin"
+            }
+        }
+        divider = { parentanchor = bottom size = { 100% 3 } }
+    }
+
+    ## Small rows keep the optional score filter usable on large candidate pools.
+    type smf_short_row = widget {
+        datacontext = "[CharacterListItem.GetCharacter]"
+        size = { 630 61 }
+        visible = "[GreaterThanOrEqualTo_int32( Max_int32( '(int32)0', Add_int32( FixedPointToInt( Character.MakeScope.ScriptValue( 'smf_individual_points' ) ), Add_int32( Select_int32( CharacterListItem.HasOtherCharacterItems, '(int32)20', '(int32)0' ), Select_int32( CharacterListItem.HasTitleItems, '(int32)15', '(int32)0' ) ) ) ), Select_int32( GetVariableSystem.HasValue( 'smf_min', '80' ), '(int32)80', Select_int32( GetVariableSystem.HasValue( 'smf_min', '65' ), '(int32)65', '(int32)50' ) ) )]"
+
+        button_standard_list = {
+            size = { 592 58 }
+            enabled = "[CharacterListItem.IsSelectable]"
+            onclick = "[CharacterListItem.OnClick('character')]"
+            tooltip = "smf_score_tip"
+            widget = {
+                alwaystransparent = yes
+                parentanchor = vcenter
+                position = { 8 0 }
+                size = { 72 47 }
+                background = { using = Status_Good visible = "[GreaterThanOrEqualTo_int32( Max_int32( '(int32)0', Add_int32( FixedPointToInt( Character.MakeScope.ScriptValue( 'smf_individual_points' ) ), Add_int32( Select_int32( CharacterListItem.HasOtherCharacterItems, '(int32)20', '(int32)0' ), Select_int32( CharacterListItem.HasTitleItems, '(int32)15', '(int32)0' ) ) ) ), '(int32)65' )]" }
+                text_single = {
+                    alwaystransparent = yes
+                    parentanchor = center
+                    align = center
+                    using = Font_Size_Medium
+                    default_format = "#high"
+                    raw_text = "[Max_int32( '(int32)0', Add_int32( FixedPointToInt( Character.MakeScope.ScriptValue( 'smf_individual_points' ) ), Add_int32( Select_int32( CharacterListItem.HasOtherCharacterItems, '(int32)20', '(int32)0' ), Select_int32( CharacterListItem.HasTitleItems, '(int32)15', '(int32)0' ) ) ) )]"
+                }
+            }
+            text_single = {
+                alwaystransparent = yes
+                position = { 89 4 }
+                text = "smf_short_name"
+                max_width = 493
+            }
+            text_single = {
+                alwaystransparent = yes
+                position = { 89 29 }
+                visible = "[GetVariableSystem.HasValue( 'smf_focus', 'overview' )]"
+                text = "smf_row_overview"
+                max_width = 493
+            }
+            text_single = {
+                alwaystransparent = yes
+                position = { 89 29 }
+                visible = "[GetVariableSystem.HasValue( 'smf_focus', 'alliances' )]"
+                text = "smf_row_alliances"
+                max_width = 493
+            }
+            text_single = {
+                alwaystransparent = yes
+                position = { 89 29 }
+                visible = "[GetVariableSystem.HasValue( 'smf_focus', 'legacy' )]"
+                text = "smf_row_legacy"
+                max_width = 493
+            }
+            text_single = {
+                alwaystransparent = yes
+                position = { 89 29 }
+                visible = "[GetVariableSystem.HasValue( 'smf_focus', 'council' )]"
+                text = "smf_row_council"
+                max_width = 493
+            }
+            text_single = {
+                alwaystransparent = yes
+                position = { 89 29 }
+                visible = "[GetVariableSystem.HasValue( 'smf_focus', 'claims' )]"
+                text = "smf_row_claims"
+                max_width = 493
+            }
+        }
+        button_pin = {
+            position = { -6 0 }
+            size = { 25 25 }
+            parentanchor = right|vcenter
+            visible = "[Nor( Character.IsPinned, Character.IsLocalPlayer )]"
+            onclick = "[Character.ToggleCharacterPinned]"
+            tooltip = "smf_pin"
+        }
+        button_unpin = {
+            position = { -6 0 }
+            size = { 25 25 }
+            parentanchor = right|vcenter
+            visible = "[Character.IsPinned]"
+            onclick = "[Character.ToggleCharacterPinned]"
+            tooltip = "smf_unpin"
+        }
+    }
+
+    type smf_match = widget {
+        size = { 294 105 }
+        portrait_head_small = {
+            visible = "[Character.IsValid]"
+            position = { 6 0 }
+            parentanchor = vcenter
+            blockoverride "opinion_box" {}
+        }
+        text_single = {
+            visible = "[Character.IsValid]"
+            position = { 103 11 }
+            using = Font_Size_Medium
+            text = "[Character.GetFirstNameNoTooltip|U]"
+            max_width = 180
+        }
+        text_single = {
+            visible = "[Character.IsValid]"
+            position = { 103 40 }
+            text = "smf_age"
+            max_width = 181
+        }
+        text_single = {
+            position = { 103 66 }
+            visible = "[Character.IsValid]"
+            text = "smf_top"
+            max_width = 182
+        }
+        text_multi = {
+            parentanchor = center
+            visible = "[Not( Character.IsValid )]"
+            block "smf_instruction" { text = "[MarriageInteractionWindow.GetPrompt]" }
+            min_width = 255
+            max_width = 255
+            autoresize = yes
+            align = center
+            default_format = "#high"
+        }
+        block "smf_change" {}
+    }
+}
+window = {
+    name = "marriage_interaction_window"
+    widgetid = "marriage_interaction_window"
+    datacontext = "[MarriageInteractionWindow.GetBaseWindow]"
+    datacontext = "[MatchmakerInteractionWindow.GetCharacterInteractionConfirmationWindow]"
+    parentanchor = center
+    position = { 0 12 }
+    layer = middle
+    allow_outside = yes
+    using = Window_Size_CharacterList
+    using = Window_Background
+    using = Window_Decoration_Spike
+
+    state = {
+        name = _show
+        on_start = "[GetVariableSystem.Set( 'smf_focus', 'overview' )]"
+        on_start = "[GetVariableSystem.Clear( 'smf_min' )]"
+        using = Animation_FadeIn_Quick
+        using = Sound_WindowShow_Standard
+    }
+    state = {
+        name = _hide
+        using = Animation_FadeOut_Quick
+        using = Sound_WindowHide_Standard
+    }
+
+    vbox = {
+        using = Window_Margins
+        header_pattern_interaction = {
+            layoutpolicy_horizontal = expanding
+            blockoverride "header_text" {
+                text = "smf_title"
+                tooltip = "smf_info"
+                align = nobaseline
+                maximumsize = { 510 48 }
+            }
+            blockoverride "button_close" { onclick = "[MatchmakerInteractionWindow.Close]" }
+            blockoverride "button_back" {
+                visible = "[MarriageInteractionWindow.CanClear]"
+                onclick = "[MatchmakerInteractionWindow.OnClear]"
+                tooltip = "CLEAR_MARRIED_CHARACTERS"
+            }
+        }
+
+        widget = {
+            name = "smf_betrothal"
+            layoutpolicy_horizontal = expanding
+            size = { 0 110 }
+            background = {
+                using = Mask_Rough_Edges
+                fittype = centercrop
+                texture = "[CharacterInteractionConfirmationWindow.GetTexture]"
+                alpha = 0.48
+            }
+            background = { using = Background_Area_Dark alpha = 0.4 }
+            smf_match = {
+                parentanchor = left|vcenter
+                position = { 10 0 }
+                datacontext = "[MatchmakerInteractionWindow.GetActorToMatch]"
+                blockoverride "smf_change" {
+                    button_round = {
+                        name = "tutorial_highlight_change_left_character"
+                        position = { 66 60 }
+                        visible = "[MatchmakerInteractionWindow.CanChangeActorCharacter]"
+                        tooltip = "CHANGE_CHARACTER"
+                        onclick = "[MatchmakerInteractionWindow.OnChangeOrRevertActorCharacter]"
+                        button_replace = { parentanchor = center alwaystransparent = yes }
+                    }
+                    button_round = {
+                        position = { 66 60 }
+                        visible = "[MatchmakerInteractionWindow.CanRevertActorCharacter]"
+                        tooltip = "CANCEL"
+                        onclick = "[MatchmakerInteractionWindow.OnChangeOrRevertActorCharacter]"
+                        button_cancel = { parentanchor = center alwaystransparent = yes }
+                    }
+                }
+            }
+            smf_match = {
+                parentanchor = right|vcenter
+                position = { -10 0 }
+                datacontext = "[MatchmakerInteractionWindow.GetRecipientToMatch]"
+                blockoverride "smf_instruction" {
+                    text = "[Select_CString( MatchmakerInteractionWindow.GetActorToMatch.IsValid, MarriageInteractionWindow.GetPrompt, Localize('smf_after_selection') )]"
+                }
+                blockoverride "smf_change" {
+                    button_round = {
+                        name = "tutorial_highlight_change_right_character"
+                        position = { 66 60 }
+                        visible = "[MatchmakerInteractionWindow.CanChangeRecipientCharacter]"
+                        tooltip = "CHANGE_CHARACTER"
+                        onclick = "[MatchmakerInteractionWindow.OnChangeOrRevertRecipientCharacter]"
+                        button_replace = { parentanchor = center alwaystransparent = yes }
+                    }
+                    button_round = {
+                        position = { 66 60 }
+                        visible = "[MatchmakerInteractionWindow.CanRevertRecipientCharacter]"
+                        tooltip = "CANCEL"
+                        onclick = "[MatchmakerInteractionWindow.OnChangeOrRevertRecipientCharacter]"
+                        button_cancel = { parentanchor = center alwaystransparent = yes }
+                    }
+                }
+            }
+            icon = {
+                parentanchor = center
+                size = { 56 56 }
+                framesize = { 60 60 }
+                texture = "gfx/interface/icons/marriage_types.dds"
+                frame = "[MarriageInteractionWindow.GetMarriageInfo.GetMarriageIconFrame]"
+                tooltip = "[CharacterInteractionConfirmationWindow.GetSendName]"
+            }
+        }
+
+        vbox = {
+            name = "character_list"
+            visible = "[Not( MatchmakerInteractionWindow.HasPickedCharacters )]"
+            datacontext = "[MatchmakerInteractionWindow.GetCharacterList]"
+            datacontext = "[CharacterSelectionList.GetFilterWithDefault( 'fertility_filter', '(int32)1' )]"
+            layoutpolicy_horizontal = expanding
+            layoutpolicy_vertical = expanding
+
+            hbox = {
+                layoutpolicy_horizontal = expanding
+                margin = { 10 4 }
+                spacing = 8
+                datacontext = "[MarriageInteractionWindow.GetMarriageInfo]"
+                button_checkbox_label = {
+                    onclick = "[MarriageInfo.ToggleMatrilineal]"
+                    tooltip = "MARRIAGE_MATRILINEAL_TOGGLE_TOOLTIP"
+                    blockoverride "checkbox" { checked = "[MarriageInfo.IsMatrilineal]" }
+                    blockoverride "text" { text = "MARRIAGE_MATRILINEAL_TOGGLE" max_width = 180 }
+                }
+                button_checkbox_label = {
+                    visible = "[And( HasDlcFeature( 'advanced_activities' ), HasDlcFeature( 'tours_and_tournaments' ) )]"
+                    enabled = "[MarriageInfo.IsGrandWeddingPromiseValid]"
+                    onclick = "[MarriageInfo.ToggleGrandWeddingPromise]"
+                    tooltip = "[MarriageInfo.GetGrandWeddingPromiseDesc]"
+                    blockoverride "checkbox" { checked = "[MarriageInfo.IsGrandWeddingPromise]" }
+                    blockoverride "text" { text = "MARRIAGE_GRAND_WEDDING_TOGGLE" max_width = 192 }
+                }
+                expand = {}
+                button_standard_small = {
+                    size = { 142 29 }
+                    text = "smf_reset"
+                    onclick = "[CharacterSelectionList.OnResetFilters]"
+                    onclick = "[GetVariableSystem.Clear( 'smf_min' )]"
+                    tooltip = "CHARACTER_RESET_FILTERS"
+                }
+            }
+            hbox = {
+                layoutpolicy_horizontal = expanding
+                spacing = 2
+                margin_top = 3
+                button_tab = {
+                    name = "smf_tab_overview"
+                    down = "[GetVariableSystem.HasValue( 'smf_focus', 'overview' )]"
+                    onclick = "[GetVariableSystem.Set( 'smf_focus', 'overview' )]"
+                    blockoverride "tab_label" { text = "smf_tab_overview" max_width = 122 }
+                    tooltip = "smf_tip_overview"
+                }
+                button_tab = {
+                    name = "smf_tab_alliances"
+                    down = "[GetVariableSystem.HasValue( 'smf_focus', 'alliances' )]"
+                    onclick = "[GetVariableSystem.Set( 'smf_focus', 'alliances' )]"
+                    blockoverride "tab_label" { text = "smf_tab_alliances" max_width = 122 }
+                    tooltip = "smf_tip_alliances"
+                }
+                button_tab = {
+                    name = "smf_tab_legacy"
+                    down = "[GetVariableSystem.HasValue( 'smf_focus', 'legacy' )]"
+                    onclick = "[GetVariableSystem.Set( 'smf_focus', 'legacy' )]"
+                    blockoverride "tab_label" { text = "smf_tab_legacy" max_width = 122 }
+                    tooltip = "smf_tip_legacy"
+                }
+                button_tab = {
+                    name = "smf_tab_council"
+                    down = "[GetVariableSystem.HasValue( 'smf_focus', 'council' )]"
+                    onclick = "[GetVariableSystem.Set( 'smf_focus', 'council' )]"
+                    blockoverride "tab_label" { text = "smf_tab_council" max_width = 122 }
+                    tooltip = "smf_tip_council"
+                }
+                button_tab = {
+                    name = "smf_tab_claims"
+                    down = "[GetVariableSystem.HasValue( 'smf_focus', 'claims' )]"
+                    onclick = "[GetVariableSystem.Set( 'smf_focus', 'claims' )]"
+                    blockoverride "tab_label" { text = "smf_tab_claims" max_width = 122 }
+                    tooltip = "smf_tip_claims"
+                }
+            }
+
+            smf_focus_filter = {
+                visible = "[GetVariableSystem.HasValue( 'smf_focus', 'overview' )]"
+                datacontext = "[CharacterSelectionList.GetFilter( 'prestige_filter' )]"
+                blockoverride "smf_focus_hint" { text = "smf_hint_overview" tooltip = "smf_tip_overview" }
+            }
+            smf_focus_filter = {
+                visible = "[GetVariableSystem.HasValue( 'smf_focus', 'alliances' )]"
+                datacontext = "[CharacterSelectionList.GetFilter( 'alliance_filter' )]"
+                blockoverride "smf_focus_hint" { text = "smf_hint_alliances" tooltip = "smf_tip_alliances" }
+            }
+            smf_focus_filter = {
+                visible = "[GetVariableSystem.HasValue( 'smf_focus', 'legacy' )]"
+                datacontext = "[CharacterSelectionList.GetFilter( 'trait_filter' )]"
+                blockoverride "smf_focus_hint" { text = "smf_hint_legacy" tooltip = "smf_tip_legacy" }
+            }
+            smf_focus_filter = {
+                visible = "[GetVariableSystem.HasValue( 'smf_focus', 'council' )]"
+                datacontext = "[CharacterSelectionList.GetFilter( 'adult_filter' )]"
+                blockoverride "smf_focus_hint" { text = "smf_hint_council" tooltip = "smf_tip_council" }
+            }
+            smf_focus_filter = {
+                visible = "[GetVariableSystem.HasValue( 'smf_focus', 'claims' )]"
+                datacontext = "[CharacterSelectionList.GetFilter( 'claim_filter' )]"
+                blockoverride "smf_focus_hint" { text = "smf_hint_claims" tooltip = "smf_tip_claims" }
+            }
+
+            vbox_character_list = {
+                name = "marriage_window_character_list"
+                layoutpolicy_horizontal = expanding
+                layoutpolicy_vertical = expanding
+                blockoverride "container_implementation" {
+                    fixedgridbox = {
+                        name = "characters_grid"
+                        datamodel = "[CharacterSelectionList.GetList]"
+                        datamodel_reuse_widgets = yes
+                        visible = "[Nor( CharacterSelectionList.IsBuildingList, GetVariableSystem.Exists( 'smf_min' ) )]"
+                        addcolumn = 630
+                        addrow = 137
+                        item = { smf_row = {} }
+                    }
+                    vbox = {
+                        visible = "[And( GetVariableSystem.Exists( 'smf_min' ), Not( CharacterSelectionList.IsBuildingList ) )]"
+                        layoutpolicy_horizontal = expanding
+                        ignoreinvisible = yes
+                        datamodel = "[DataModelFirst( CharacterSelectionList.GetList, Select_int32( GetVariableSystem.Exists( 'smf_min' ), GetDataModelSize( CharacterSelectionList.GetList ), '(int32)0' ) )]"
+                        item = { smf_short_row = {} }
+                    }
+                    text_single = {
+                        visible = "[And( GetVariableSystem.Exists( 'smf_min' ), CharacterSelectionList.HasItems )]"
+                        text = "smf_short_end"
+                        align = center
+                        default_format = "#low"
+                        margin = { 0 12 }
+                    }
+                }
+                blockoverride "special_character" {
+                    smf_row = {
+                        visible = "[MatchmakerInteractionWindow.HasTopCharacterItem]"
+                        datacontext = "[MatchmakerInteractionWindow.GetTopCharacterItem]"
+                    }
+                }
+                blockoverride "scrollbox_empty_visibility" {
+                    layoutpolicy_vertical = expanding
+                    visible = "[Nor( DataModelHasItems( CharacterSelectionList.GetList ), MatchmakerInteractionWindow.HasTopCharacterItem )]"
+                    text = "NO_CHARACTERS_TO_SELECT"
+                }
+                blockoverride "character_count" {
+                    hbox = {
+                        layoutpolicy_horizontal = expanding
+                        margin = { 18 8 }
+                        spacing = 4
+                        text_single = {
+                            text = "smf_floor"
+                            align = nobaseline
+                            tooltip = "smf_floor_tip"
+                        }
+                        button_standard_small = {
+                            size = { 67 30 }
+                            down = "[Not( GetVariableSystem.Exists( 'smf_min' ) )]"
+                            onclick = "[GetVariableSystem.Clear( 'smf_min' )]"
+                            text = "smf_full"
+                            tooltip = "smf_floor_tip"
+                        }
+                        button_standard_small = {
+                            size = { 58 30 }
+                            down = "[GetVariableSystem.HasValue( 'smf_min', '50' )]"
+                            onclick = "[GetVariableSystem.Set( 'smf_min', '50' )]"
+                            raw_text = "50+"
+                            tooltip = "smf_floor_tip"
+                        }
+                        button_standard_small = {
+                            size = { 58 30 }
+                            down = "[GetVariableSystem.HasValue( 'smf_min', '65' )]"
+                            onclick = "[GetVariableSystem.Set( 'smf_min', '65' )]"
+                            raw_text = "65+"
+                            tooltip = "smf_floor_tip"
+                        }
+                        button_standard_small = {
+                            size = { 58 30 }
+                            down = "[GetVariableSystem.HasValue( 'smf_min', '80' )]"
+                            onclick = "[GetVariableSystem.Set( 'smf_min', '80' )]"
+                            raw_text = "80+"
+                            tooltip = "smf_floor_tip"
+                        }
+                        expand = {}
+                        warning_icon = {
+                            size = { 24 24 }
+                            visible = "[Not( CharacterSelectionList.IsAllDefault )]"
+                            tooltip = "CHARACTER_FINDER_FILTER_SET"
+                        }
+                        text_single = {
+                            name = "character_count"
+                            text = "smf_pool"
+                            align = nobaseline
+                            default_format = "#low"
+                        }
+                    }
+                }
+            }
+        }
+
+        vbox = {
+            name = "marriage_info_and_send_offer"
+            visible = "[MatchmakerInteractionWindow.HasPickedCharacters]"
+            layoutpolicy_horizontal = expanding
+            layoutpolicy_vertical = expanding
+            datacontext = "[MarriageInteractionWindow.GetMarriageInfo]"
+            datacontext = "[MarriageInfo.GetBaseOffer]"
+            spacing = 5
+
+            hbox = {
+                margin = { 14 4 }
+                layoutpolicy_horizontal = expanding
+                background = { using = Background_Area_Dark }
+                text_single = {
+                    text = "smf_actor_gain"
+                    datacontext = "[MatchmakerInteractionWindow.GetActorToMatch]"
+                    tooltip = "MARRIAGE_PRESTIGE_TOOLTIP_OUR"
+                    max_width = 175
+                    align = nobaseline
+                }
+                expand = {}
+                text_single = {
+                    text = "smf_alliance_count"
+                    max_width = 247
+                    align = nobaseline
+                }
+                expand = {}
+                text_single = {
+                    text = "smf_recipient_gain"
+                    datacontext = "[MatchmakerInteractionWindow.GetRecipientToMatch]"
+                    tooltip = "MARRIAGE_PRESTIGE_TOOLTIP_THEIR"
+                    max_width = 175
+                    align = nobaseline
+                }
+            }
+            text_single = {
+                visible = "[MatchOffer.HasInbreedingRisk]"
+                text = "smf_kinship"
+                tooltip = "[MatchOffer.GetInbreedingDesc]"
+                max_width = 622
+            }
+            scrollbox = {
+                layoutpolicy_horizontal = expanding
+                layoutpolicy_vertical = expanding
+                blockoverride "scrollbox_content" {
+                    vbox = {
+                        name = "info_about_marriage"
+                        layoutpolicy_horizontal = expanding
+                        datacontext = "[CharacterInteractionConfirmationWindow.GetEffectsDescription]"
+                        spacing = 6
+                        text_multi = {
+                            name = "marriage_info"
+                            text = "MARRIAGE_INFO"
+                            margin = { 10 2 }
+                            min_width = 621
+                            max_width = 621
+                            autoresize = yes
+                        }
+                        vbox_marriage_interaction_marriage_details = { layoutpolicy_horizontal = expanding }
+                        vbox_character_interaction_effects_contents = {}
+                    }
+                }
+            }
+            text_single = {
+                visible = "[CharacterInteractionConfirmationWindow.HasCost]"
+                text = "INTERACTION_COST_MARRIAGE"
+                tooltip = "[CharacterInteractionConfirmationWindow.GetCostTooltip]"
+            }
+            vbox_arrangement_interaction_send_offer = {
+                layoutpolicy_horizontal = expanding
+                margin_bottom = 8
+                blockoverride "button_content" {
+                    name = "tutorial_highlight_send_proposal_button"
+                    text = "send_marriage_proposal_button_name"
+                }
+            }
+        }
+    }
+
+    window_character_filter = {
+        name = "filter_window"
+        datacontext = "[MatchmakerInteractionWindow.GetCharacterList]"
+        blockoverride "addition_filter" {
+            vbox_filter_group = {
+                layoutpolicy_horizontal = expanding
+                datacontext = "[CharacterSelectionList.GetCategory( 'age_filter_category' )]"
+                blockoverride "filters" {
+                    filter_item = { datacontext = "[CharacterSelectionList.GetFilter( 'age_filter' )]" layoutpolicy_horizontal = expanding }
+                    filter_item = { datacontext = "[CharacterSelectionList.GetFilter( 'age_diff_filter' )]" layoutpolicy_horizontal = expanding }
+                    filter_item = { datacontext = "[CharacterSelectionList.GetFilter( 'adult_filter' )]" layoutpolicy_horizontal = expanding }
+                }
+            }
+            vbox_filter_group = {
+                layoutpolicy_horizontal = expanding
+                datacontext = "[CharacterSelectionList.GetCategory( 'personal_filter_category' )]"
+                blockoverride "filters" {
+                    filter_item = { datacontext = "[CharacterSelectionList.GetFilter( 'fertility_filter' )]" layoutpolicy_horizontal = expanding }
+                    filter_item = { datacontext = "[CharacterSelectionList.GetFilter( 'health_filter' )]" layoutpolicy_horizontal = expanding }
+                    filter_item = { datacontext = "[CharacterSelectionList.GetFilter( 'religion_filter' )]" layoutpolicy_horizontal = expanding }
+                    filter_item = { datacontext = "[CharacterSelectionList.GetFilter( 'culture_filter' )]" layoutpolicy_horizontal = expanding }
+                    filter_item = { datacontext = "[CharacterSelectionList.GetFilter( 'trait_filter' )]" layoutpolicy_horizontal = expanding }
+                    filter_item = { datacontext = "[CharacterSelectionList.GetFilter( 'sexuality_filter' )]" layoutpolicy_horizontal = expanding }
+                    filter_item = { datacontext = "[CharacterSelectionList.GetFilter( 'gender_filter' )]" layoutpolicy_horizontal = expanding }
+                }
+            }
+            vbox_filter_group = {
+                layoutpolicy_horizontal = expanding
+                datacontext = "[CharacterSelectionList.GetCategory( 'politics_filter_category' )]"
+                blockoverride "filters" {
+                    filter_item = { datacontext = "[CharacterSelectionList.GetFilter( 'alliance_filter' )]" layoutpolicy_horizontal = expanding }
+                    filter_item = { datacontext = "[CharacterSelectionList.GetFilter( 'prestige_filter' )]" layoutpolicy_horizontal = expanding }
+                    filter_item = { datacontext = "[CharacterSelectionList.GetFilter( 'ruler_filter' )]" layoutpolicy_horizontal = expanding }
+                    filter_item = { datacontext = "[CharacterSelectionList.GetFilter( 'dynasty_filter' )]" layoutpolicy_horizontal = expanding }
+                    filter_item = { datacontext = "[CharacterSelectionList.GetFilter( 'claim_filter' )]" layoutpolicy_horizontal = expanding }
+                }
+            }
+        }
+    }
+}

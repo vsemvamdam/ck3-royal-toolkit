@@ -1,0 +1,51 @@
+[h1]Who should marry into your house?[/h1]
+One match brings an army. Another could pass on a valuable claim. A third could help you run your domain. [b]Smart Marriage Finder[/b] puts those choices side by side in the marriage window.
+
+Right-click your ruler, a family member or a courtier and choose [b]Find Spouse[/b] or [b]Arrange Marriage[/b]. Each tab brings one filter to the front.
+
+[list]
+[*][b]Overview[/b] compares the strongest skill, alliances and claims. Filter for prestige gains.
+[*][b]Alliances[/b] shows potential allies and troop counts. Hover to identify the ruler.
+[*][b]Traits[/b] compares favourable and adverse inherited traits.
+[*][b]Skills[/b] highlights each candidate's speciality and five-skill total. Click a skill icon to sort.
+[*][b]Claims[/b] shows the number of claims and their highest rank. Look for pressed claims when planning for the next generation.
+[/list]
+
+[b]Try this[/b]   Select Alliance, switch to Traits, then choose Inheritable. Both filters stay active. Pin promising characters to the outliner, or use Reset filters to start over.
+
+[h2]How to read a score[/h2]
+Choose [b]50+, 65+ or 80+[/b] at the bottom for a compact shortlist. Choose All to return to the full cards. The pool count reflects ordinary filters before scoring.
+
+Hover over the number to see the breakdown. The five main skills contribute up to 50 points. A possible alliance adds 20, claims add 15, good inherited traits add 15 and adverse ones cost 10. Each bonus or penalty applies once. Scores range from 0 to 100, with green highlights from 65.
+
+CK3 still controls sorting, eligibility, acceptance and inheritance. Check the final proposal for prestige, the children's house, kinship risk and alliances. Only you send the proposal.
+
+[b]CK3 1.21.x[/b]  •  English and Russian  •  No required DLC
+Conflicts with other mods replacing gui/interaction_marriage.gui.
+
+[hr][/hr]
+
+[h1]Кого принять в свой дом?[/h1]
+Один брак принесёт военную поддержку. Второй может дать детям права на чужие земли. Третий поможет управлять доменом. [b]Smart Marriage Finder[/b] позволяет сравнить эти варианты прямо в окне брака.
+
+Щёлкните правой кнопкой мыши по правителю, родственнику или придворному. Выберите [b]«Найти супруга»[/b], [b]«Найти супругу»[/b] или [b]«Устроить брак»[/b]. На каждой вкладке под рукой свой фильтр.
+
+[list]
+[*][b]Обзор[/b] показывает сильнейший навык, союзы и претензии. Можно отобрать браки, приносящие престиж.
+[*][b]Союзы[/b] показывают возможных союзников и численность войск. Наведите курсор, чтобы узнать имя правителя.
+[*][b]Свойства[/b] позволяют сравнить полезные и вредные наследуемые черты.
+[*][b]Навыки[/b] показывают сильную сторону и сумму пяти навыков. Нажмите на значок навыка для сортировки.
+[*][b]Претензии[/b] показывают количество претензий и их высший ранг. Если планируете будущее детей, присмотритесь к обоснованным претензиям.
+[/list]
+
+[b]Попробуйте[/b]   Выберите «Союз», перейдите в «Свойства» и выберите «Наследуемое». Оба фильтра продолжат действовать. Закрепите подходящих персонажей на боковой панели или нажмите «Сброс фильтров», чтобы начать заново.
+
+[h2]Как читать оценку[/h2]
+Выберите [b]50+, 65+ или 80+[/b] внизу окна для краткого списка. Нажмите «Все», чтобы вернуться к полным карточкам. Размер выборки учитывает обычные фильтры до отбора по баллам.
+
+Наведите курсор на балл, чтобы увидеть расчёт. Пять основных навыков дают до 50 баллов. Возможный союз добавляет 20, претензии дают 15, полезные наследуемые свойства добавляют 15, а вредные отнимают 10. Каждый бонус и штраф применяется один раз. Диапазон оценки от 0 до 100, зелёная отметка появляется от 65 баллов.
+
+Сортировкой, доступностью брака, согласием и наследованием по-прежнему управляет CK3. Проверьте престиж, дом детей, риск близкого родства и союзы в итоговом предложении. Только вы решаете, отправлять ли его.
+
+[b]CK3 1.21.x[/b]  •  Русский и английский языки  •  Без обязательных дополнений
+Есть конфликт с модами, заменяющими gui/interaction_marriage.gui.

@@ -1,0 +1,22 @@
+﻿on_birth_child = {
+    on_actions = { sw_watch_child_born }
+}
+
+sw_watch_child_born = {
+    trigger = { any_parent = { is_ai = no is_landed = yes } }
+    effect = {
+        save_scope_as = sw_watch_baby
+        scope:mother ?= {
+            if = {
+                limit = { is_ai = no is_landed = yes }
+                trigger_event = { id = sw_watch.0001 days = 3 }
+            }
+        }
+        scope:father ?= {
+            if = {
+                limit = { is_ai = no is_landed = yes }
+                trigger_event = { id = sw_watch.0001 days = 3 }
+            }
+        }
+    }
+}

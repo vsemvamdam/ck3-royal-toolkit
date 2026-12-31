@@ -1,0 +1,30 @@
+﻿RassMarshal = {
+    type = character
+    text = { trigger = { has_character_flag = rass_control } localization_key = rass_control_mode }
+    text = { localization_key = rass_manual }
+}
+
+RassSteward = {
+    type = character
+    text = { trigger = { has_character_flag = rass_prosperity } localization_key = rass_prosperity_mode }
+    text = { trigger = { has_character_flag = rass_culture } localization_key = rass_culture_mode }
+    text = { localization_key = rass_manual }
+}
+
+RassChaplain = {
+    type = character
+    text = { trigger = { has_character_flag = rass_faith } localization_key = rass_faith_mode }
+    text = { localization_key = rass_manual }
+}
+
+RassPriority = {
+    type = character
+    text = { trigger = { has_character_flag = rass_capital_first } localization_key = rass_capital_mode }
+    text = { localization_key = rass_need_mode }
+}
+
+RassReports = {
+    type = character
+    text = { trigger = { has_character_flag = rass_reports } localization_key = rass_reports_on }
+    text = { localization_key = rass_reports_off }
+}

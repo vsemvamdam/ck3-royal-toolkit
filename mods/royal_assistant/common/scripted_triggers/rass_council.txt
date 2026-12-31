@@ -1,0 +1,81 @@
+﻿rass_has_orders = {
+    OR = {
+        has_character_flag = rass_control
+        has_character_flag = rass_culture
+        has_character_flag = rass_prosperity
+        has_character_flag = rass_faith
+    }
+}
+
+rass_can_issue = {
+    is_ai = no
+    is_landed = yes
+    is_imprisoned = no
+    is_incapable = no
+    NOT = { tgp_has_access_to_ministry_trigger = yes }
+}
+
+rass_control_eligible = {
+    is_landless_type_title = no
+    exists = title_province
+    OR = {
+        county_control < county_control_baseline
+        has_county_corruption_trigger = yes
+    }
+}
+
+rass_prosperity_eligible = {
+    is_landless_type_title = no
+    exists = title_province
+    prosperity_level < max_prosperity_level
+}
+
+rass_culture_eligible = {
+    is_landless_type_title = no
+    exists = title_province
+    culture != root.culture
+    trigger_if = {
+        limit = { root = { has_variable = hold_court_8130_culture_block } }
+        culture != root.var:hold_court_8130_culture_block
+    }
+}
+
+# Use the game's rules for rights, rites, protected counties and promises.
+# Search setup supplies scope:councillor and scope:councillor_liege.
+rass_faith_eligible = {
+    exists = title_province
+    faith != root.faith
+    task_conversion_valid_county_trigger = yes
+}
+
+rass_marshal_ready = {
+    rass_can_issue = yes
+    exists = cp:councillor_marshal
+    cp:councillor_marshal = {
+        is_performing_council_task = task_organize_levies
+        is_imprisoned = no
+        is_incapable = no
+    }
+}
+
+rass_steward_ready = {
+    rass_can_issue = yes
+    exists = cp:councillor_steward
+    cp:councillor_steward = {
+        is_performing_council_task = task_collect_taxes
+        is_imprisoned = no
+        is_incapable = no
+        tgp_natural_disaster_councillor_available_for_task_trigger = yes
+    }
+}
+
+rass_chaplain_ready = {
+    rass_can_issue = yes
+    exists = cp:councillor_court_chaplain
+    cp:councillor_court_chaplain = {
+        is_performing_council_task = task_religious_relations
+        is_imprisoned = no
+        is_incapable = no
+        rite = root.rite
+    }
+}

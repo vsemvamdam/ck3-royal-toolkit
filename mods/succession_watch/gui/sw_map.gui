@@ -1,0 +1,81 @@
+﻿types sw_map_types {
+    type sw_map_body = widget {
+        size = { 540 400 }
+        text_single = { position = { 0 0 } size = { 540 28 } autoresize = no align = center fontsize = 19 default_format = "#high" text = "sw_map_heading" }
+        widget = {
+            position = { 0 35 }
+            size = { 540 286 }
+            background = { using = Background_Area_Dark }
+            icon = { size = { 540 286 } texture = "gfx/interface/colors/white.dds" tintcolor = { 0.07 0.17 0.18 0.58 } alwaystransparent = yes }
+            icon = { position = { 30 0 } size = { 1 286 } texture = "gfx/interface/colors/white.dds" alpha = 0.07 alwaystransparent = yes }
+            icon = { position = { 78 0 } size = { 1 286 } texture = "gfx/interface/colors/white.dds" alpha = 0.07 alwaystransparent = yes }
+            icon = { position = { 126 0 } size = { 1 286 } texture = "gfx/interface/colors/white.dds" alpha = 0.07 alwaystransparent = yes }
+            icon = { position = { 174 0 } size = { 1 286 } texture = "gfx/interface/colors/white.dds" alpha = 0.07 alwaystransparent = yes }
+            icon = { position = { 222 0 } size = { 1 286 } texture = "gfx/interface/colors/white.dds" alpha = 0.07 alwaystransparent = yes }
+            icon = { position = { 270 0 } size = { 1 286 } texture = "gfx/interface/colors/white.dds" alpha = 0.21 alwaystransparent = yes }
+            icon = { position = { 318 0 } size = { 1 286 } texture = "gfx/interface/colors/white.dds" alpha = 0.07 alwaystransparent = yes }
+            icon = { position = { 366 0 } size = { 1 286 } texture = "gfx/interface/colors/white.dds" alpha = 0.07 alwaystransparent = yes }
+            icon = { position = { 414 0 } size = { 1 286 } texture = "gfx/interface/colors/white.dds" alpha = 0.07 alwaystransparent = yes }
+            icon = { position = { 462 0 } size = { 1 286 } texture = "gfx/interface/colors/white.dds" alpha = 0.07 alwaystransparent = yes }
+            icon = { position = { 510 0 } size = { 1 286 } texture = "gfx/interface/colors/white.dds" alpha = 0.07 alwaystransparent = yes }
+            icon = { position = { 0 11 } size = { 540 1 } texture = "gfx/interface/colors/white.dds" alpha = 0.07 alwaystransparent = yes }
+            icon = { position = { 0 55 } size = { 540 1 } texture = "gfx/interface/colors/white.dds" alpha = 0.07 alwaystransparent = yes }
+            icon = { position = { 0 99 } size = { 540 1 } texture = "gfx/interface/colors/white.dds" alpha = 0.07 alwaystransparent = yes }
+            icon = { position = { 0 143 } size = { 540 1 } texture = "gfx/interface/colors/white.dds" alpha = 0.21 alwaystransparent = yes }
+            icon = { position = { 0 187 } size = { 540 1 } texture = "gfx/interface/colors/white.dds" alpha = 0.07 alwaystransparent = yes }
+            icon = { position = { 0 231 } size = { 540 1 } texture = "gfx/interface/colors/white.dds" alpha = 0.07 alwaystransparent = yes }
+            icon = { position = { 0 275 } size = { 540 1 } texture = "gfx/interface/colors/white.dds" alpha = 0.07 alwaystransparent = yes }
+            text_single = { position = { 10 9 } size = { 25 25 } autoresize = no align = center fontsize = 17 text = "sw_map_n" }
+            icon = { position = { 14 29 } size = { 18 18 } texture = "gfx/interface/icons/flat_icons/arrow_up.dds" alwaystransparent = yes }
+            flowcontainer = {
+                position = { 270 143 }
+                datamodel = "[GetPlayer.GetTitles]"
+                allow_outside = yes
+                item = {
+                    widget = {
+                        size = { 0 0 }
+                        visible = "[Title.IsCounty]"
+                        allow_outside = yes
+                        widget = {
+                            size = { 27 27 }
+                            widgetanchor = center
+                            position = "[FloatToCVector2f( Divide_float( FixedPointToFloat( Title.MakeScope.ScriptValue( 'sw_atlas_offset_x' ) ), FixedPointToFloat( GetPlayer.MakeScope.ScriptValue( 'sw_atlas_scale' ) ) ), Divide_float( FixedPointToFloat( Title.MakeScope.ScriptValue( 'sw_atlas_offset_y' ) ), FixedPointToFloat( GetPlayer.MakeScope.ScriptValue( 'sw_atlas_scale' ) ) ) )]"
+                            icon = { size = { 27 27 } texture = "gfx/interface/colors/white.dds" tintcolor = { 0.08 0.11 0.13 1 } alwaystransparent = yes }
+                            icon = { parentanchor = center size = { 24 24 } texture = "gfx/interface/colors/white.dds" tintcolor = { 0.6 0.64 0.7 1 } alwaystransparent = yes }
+                            widget = {
+                                visible = "[Title.GetHeir.IsValid]"
+                                size = { 27 27 }
+                                alwaystransparent = yes
+                                icon = { parentanchor = center size = { 24 24 } texture = "gfx/interface/colors/white.dds" tintcolor = { 0.22 0.73 0.54 1 } visible = "[ObjectsEqual( Title.GetHeir, GetPlayer.GetPlayerHeir )]" }
+                                widget = {
+                                    size = { 27 27 }
+                                    visible = "[Not( ObjectsEqual( Title.GetHeir, GetPlayer.GetPlayerHeir ) )]"
+                                    icon = { parentanchor = center size = { 24 24 } texture = "gfx/interface/colors/white.dds" tintcolor = { 1 0.77 0.28 1 } }
+                                    icon = { parentanchor = center size = { 24 24 } texture = "gfx/interface/colors/white.dds" tintcolor = { 1 0.24 0.24 1 } visible = "[GetScriptedGui( 'sw_watch_departing' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'beneficiary', Title.GetHeir.MakeScope ).End )]" }
+                                }
+                            }
+                            coat_of_arms_icon = {
+                                parentanchor = center
+                                size = { 19 19 }
+                                coat_of_arms = "[Title.GetTitleCoA.GetTexture('(int32)56','(int32)56')]"
+                                coat_of_arms_slot = "[Title.GetTitleCoA.GetSlot('(int32)56','(int32)56')]"
+                                coat_of_arms_mask = "gfx/interface/coat_of_arms/title_mask.dds"
+                                coat_of_arms_offset = "[DefaultCoATitleMaskOffset]"
+                                coat_of_arms_scale = "[DefaultCoATitleMaskScale]"
+                                alwaystransparent = yes
+                            }
+                            button = { using = tooltip_ne
+                                size = { 24 24 }
+                                parentanchor = center
+                                tooltip = "sw_map_tooltip"
+                                onclick = "[Title.GetCountyData.GetCapital.PanCameraTo]"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        text_single = { position = { 0 327 } size = { 540 29 } autoresize = no align = center fontsize = 16 text = "sw_map_legend" }
+        text_single = { position = { 0 360 } size = { 540 27 } autoresize = no align = center fontsize = 15 default_format = "#medium" text = "sw_map_guide" }
+    }
+}

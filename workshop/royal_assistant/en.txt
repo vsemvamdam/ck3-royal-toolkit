@@ -1,0 +1,45 @@
+[h1]Royal Assistant[/h1]
+Your marshal has restored order in one county. Three more need attention, and you’re in the middle of a war. Give a standing order and let the council pick up the next assignment.
+
+[b]CK3 1.21.x • Single-player • No DLC required • English and Russian[/b]
+
+[h2]Three seats at the council table[/h2]
+[list]
+[*][b]Marshal[/b] — Restore control where it falls below the local baseline or corruption takes hold. Lowest control first.
+[*][b]Steward[/b] — Raise prosperity where it is lowest, or promote your culture in the most prosperous eligible county. Choose one policy at a time.
+[*][b]Court Chaplain[/b] — Convert counties of another faith, starting with the most prosperous. Your chaplain must share your rite.
+[/list]
+
+[h2]Your first order[/h2]
+As a landed ruler, open [b]Decisions → Royal Assistant → Convene the council[/b]. Pick an office to see its proposed county. Choose [b]Once[/b] for a single assignment when available, or [b]Standing order[/b] to keep the queue going. Only your personal counties are considered. Every office starts on manual.
+
+Under [b]Priorities and reports[/b], you can put the capital first, turn on assignment notices or stop all orders. Each office also has its own stop button.
+
+[h2]When the council waits[/h2]
+The assistant checks immediately and then every 30 in-game days. It only replaces [b]Organize Army, Manage Estates[/b] and [b]Religious Relations[/b]. Stop that office’s orders if you want to keep its default task. Other work continues, even if you change policies or stop automation.
+
+Orders belong to the current ruler and pause during imprisonment or incapacity. Standard council offices are required. Ministry tasks are outside the assistant’s remit. The game’s usual consequences still apply, including possible losses to cultural acceptance or prosperity.
+
+[hr][/hr]
+
+[h1]Royal Assistant · Королевский помощник[/h1]
+Маршал навёл порядок в одном графстве. Ещё три ждут его внимания, а у вас в разгаре война. Оставьте постоянное распоряжение, и совет сам займётся следующим графством.
+
+[b]CK3 1.21.x • Одиночная игра • Без обязательных дополнений • Русский и английский языки[/b]
+
+[h2]Три места за столом совета[/h2]
+[list]
+[*][b]Маршал[/b] — восстанавливает порядок там, где контроль ниже базового уровня или есть коррупция. Начинает с графства с самым низким контролем.
+[*][b]Управляющий[/b] — повышает процветание там, где оно ниже всего, или распространяет вашу культуру в самом процветающем из подходящих графств. Выберите одно из двух распоряжений.
+[*][b]Придворный капеллан[/b] — обращает графства другой конфессии, начиная с самого процветающего. Капеллан и правитель должны следовать одному течению.
+[/list]
+
+[h2]Первое поручение[/h2]
+Играя за правителя с землёй, откройте [b]Решения → Royal Assistant → Собрать совет[/b]. Выберите советника и посмотрите, какое графство он предлагает. Если советник свободен и есть подходящая цель, нажмите [b]Один раз[/b]. Для повторения выберите [b]Постоянно[/b]. В очередь попадают только ваши личные графства. В начале все советники работают в ручном режиме.
+
+В разделе [b]Приоритеты и донесения[/b] можно поставить столицу первой в очереди, включить уведомления о новых поручениях или снять все распоряжения. Выдачу поручений можно остановить и для отдельного советника.
+
+[h2]Когда совет ждёт[/h2]
+Помощник проверяет очередь сразу, а затем каждые 30 игровых дней. Он заменяет только задания [b]Организация армии, Управление поместьями[/b] и [b]Религиозные отношения[/b]. Чтобы сохранить такое задание, отключите автоматизацию у советника. Остальные дела продолжатся, даже если вы смените или отмените распоряжение.
+
+Распоряжения действуют при текущем правителе. Во время заключения или недееспособности правителя помощник ждёт. Нужны стандартные должности в совете. Помощник не распределяет задания министерств. Сохраняются обычные последствия, включая возможное снижение терпимости культур или процветания.

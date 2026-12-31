@@ -1,0 +1,32 @@
+﻿namespace = sw_watch
+
+# Re-check once the game has refreshed its lines of succession.
+sw_watch.0001 = {
+    type = character_event
+    hidden = yes
+    trigger = {
+        is_ai = no
+        is_landed = yes
+        exists = scope:sw_watch_baby
+        scope:sw_watch_baby = { is_alive = yes }
+        OR = {
+            player_heir ?= scope:sw_watch_baby
+            any_held_title = {
+                tier >= tier_county
+                current_heir ?= scope:sw_watch_baby
+            }
+            AND = {
+                has_realm_law = confederate_partition_succession_law
+                scope:sw_watch_baby = { is_heir_of = root }
+            }
+        }
+    }
+    immediate = {
+        send_interface_toast = {
+            type = event_toast_effect_neutral
+            title = sw_born_head
+            custom_tooltip = sw_born_body
+            left_icon = scope:sw_watch_baby
+        }
+    }
+}

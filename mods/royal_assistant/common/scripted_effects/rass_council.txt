@@ -1,0 +1,278 @@
+﻿# Only the current ruler with active orders gets a single delayed check.
+# Switching policies repeatedly never creates extra chains.
+rass_schedule = {
+    if = {
+        limit = {
+            is_ai = no
+            rass_has_orders = yes
+            NOT = { has_character_flag = rass_check_pending }
+        }
+        add_character_flag = rass_check_pending
+        trigger_event = { id = rass.0090 days = 30 }
+    }
+}
+
+rass_clear_orders = {
+    remove_character_flag = rass_control
+    remove_character_flag = rass_culture
+    remove_character_flag = rass_prosperity
+    remove_character_flag = rass_faith
+}
+
+rass_set_context = {
+    save_scope_as = councillor_liege
+    if = {
+        limit = { exists = scope:councillor }
+        clear_saved_scope = councillor
+    }
+    if = {
+        limit = { exists = cp:councillor_$ROLE$ }
+        cp:councillor_$ROLE$ = { save_scope_as = councillor }
+    }
+}
+
+# The briefing and the actual assignment use the same selection rule.
+rass_find_control = {
+    rass_set_context = { ROLE = marshal }
+    if = {
+        limit = { exists = scope:rass_control_pick }
+        clear_saved_scope = rass_control_pick
+    }
+    if = {
+        limit = { exists = scope:councillor }
+        ordered_held_county = {
+            limit = { rass_control_eligible = yes }
+            check_range_bounds = no
+            order_by = {
+                value = county_control
+                multiply = -1
+                if = {
+                    limit = {
+                        root = { has_character_flag = rass_capital_first }
+                        this = root.capital_county
+                    }
+                    add = 1000
+                }
+            }
+            save_scope_as = rass_control_pick
+        }
+    }
+}
+
+rass_issue_control = {
+    rass_find_control = yes
+    if = {
+        limit = {
+            exists = scope:rass_control_pick
+            rass_marshal_ready = yes
+            scope:councillor = {
+                is_council_task_valid = {
+                    task_type = task_increase_control
+                    target = scope:rass_control_pick.title_province
+                }
+            }
+        }
+        scope:councillor = {
+            set_council_task = {
+                task_type = task_increase_control
+                target = scope:rass_control_pick.title_province
+            }
+        }
+        if = {
+            limit = {
+                has_character_flag = rass_reports
+                scope:councillor = { is_performing_council_task = task_increase_control }
+            }
+            send_interface_toast = {
+                type = event_toast_effect_neutral
+                left_icon = scope:councillor
+                title = rass_control_notice
+                custom_tooltip = rass_control_notice_details
+            }
+        }
+    }
+}
+
+# The briefing and the actual assignment use the same selection rule.
+rass_find_prosperity = {
+    rass_set_context = { ROLE = steward }
+    if = {
+        limit = { exists = scope:rass_prosperity_pick }
+        clear_saved_scope = rass_prosperity_pick
+    }
+    if = {
+        limit = { exists = scope:councillor }
+        ordered_held_county = {
+            limit = { rass_prosperity_eligible = yes }
+            check_range_bounds = no
+            order_by = {
+                value = prosperity_level
+                multiply = -1
+                if = {
+                    limit = {
+                        root = { has_character_flag = rass_capital_first }
+                        this = root.capital_county
+                    }
+                    add = 1000
+                }
+            }
+            save_scope_as = rass_prosperity_pick
+        }
+    }
+}
+
+rass_issue_prosperity = {
+    rass_find_prosperity = yes
+    if = {
+        limit = {
+            exists = scope:rass_prosperity_pick
+            rass_steward_ready = yes
+            scope:councillor = {
+                is_council_task_valid = {
+                    task_type = task_develop_county
+                    target = scope:rass_prosperity_pick.title_province
+                }
+            }
+        }
+        scope:councillor = {
+            set_council_task = {
+                task_type = task_develop_county
+                target = scope:rass_prosperity_pick.title_province
+            }
+        }
+        if = {
+            limit = {
+                has_character_flag = rass_reports
+                scope:councillor = { is_performing_council_task = task_develop_county }
+            }
+            send_interface_toast = {
+                type = event_toast_effect_neutral
+                left_icon = scope:councillor
+                title = rass_prosperity_notice
+                custom_tooltip = rass_prosperity_notice_details
+            }
+        }
+    }
+}
+
+# The briefing and the actual assignment use the same selection rule.
+rass_find_culture = {
+    rass_set_context = { ROLE = steward }
+    if = {
+        limit = { exists = scope:rass_culture_pick }
+        clear_saved_scope = rass_culture_pick
+    }
+    if = {
+        limit = { exists = scope:councillor }
+        ordered_held_county = {
+            limit = { rass_culture_eligible = yes }
+            check_range_bounds = no
+            order_by = {
+                value = prosperity_level
+                if = {
+                    limit = {
+                        root = { has_character_flag = rass_capital_first }
+                        this = root.capital_county
+                    }
+                    add = 1000
+                }
+            }
+            save_scope_as = rass_culture_pick
+        }
+    }
+}
+
+rass_issue_culture = {
+    rass_find_culture = yes
+    if = {
+        limit = {
+            exists = scope:rass_culture_pick
+            rass_steward_ready = yes
+            scope:councillor = {
+                is_council_task_valid = {
+                    task_type = task_promote_culture
+                    target = scope:rass_culture_pick.title_province
+                }
+            }
+        }
+        scope:councillor = {
+            set_council_task = {
+                task_type = task_promote_culture
+                target = scope:rass_culture_pick.title_province
+            }
+        }
+        if = {
+            limit = {
+                has_character_flag = rass_reports
+                scope:councillor = { is_performing_council_task = task_promote_culture }
+            }
+            send_interface_toast = {
+                type = event_toast_effect_neutral
+                left_icon = scope:councillor
+                title = rass_culture_notice
+                custom_tooltip = rass_culture_notice_details
+            }
+        }
+    }
+}
+
+# The briefing and the actual assignment use the same selection rule.
+rass_find_faith = {
+    rass_set_context = { ROLE = court_chaplain }
+    if = {
+        limit = { exists = scope:rass_faith_pick }
+        clear_saved_scope = rass_faith_pick
+    }
+    if = {
+        limit = { exists = scope:councillor scope:councillor = { rite = root.rite } }
+        ordered_held_county = {
+            limit = { rass_faith_eligible = yes }
+            check_range_bounds = no
+            order_by = {
+                value = prosperity_level
+                if = {
+                    limit = {
+                        root = { has_character_flag = rass_capital_first }
+                        this = root.capital_county
+                    }
+                    add = 1000
+                }
+            }
+            save_scope_as = rass_faith_pick
+        }
+    }
+}
+
+rass_issue_faith = {
+    rass_find_faith = yes
+    if = {
+        limit = {
+            exists = scope:rass_faith_pick
+            rass_chaplain_ready = yes
+            scope:councillor = {
+                is_council_task_valid = {
+                    task_type = task_conversion
+                    target = scope:rass_faith_pick.title_province
+                }
+            }
+        }
+        scope:councillor = {
+            set_council_task = {
+                task_type = task_conversion
+                target = scope:rass_faith_pick.title_province
+            }
+        }
+        if = {
+            limit = {
+                has_character_flag = rass_reports
+                scope:councillor = { is_performing_council_task = task_conversion }
+            }
+            send_interface_toast = {
+                type = event_toast_effect_neutral
+                left_icon = scope:councillor
+                title = rass_faith_notice
+                custom_tooltip = rass_faith_notice_details
+            }
+        }
+    }
+}

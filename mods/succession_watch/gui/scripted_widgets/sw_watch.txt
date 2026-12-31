@@ -1,0 +1,1 @@
+﻿gui/sw_watch.gui = sw_watch_window

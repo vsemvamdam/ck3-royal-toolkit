@@ -1,0 +1,358 @@
+﻿namespace = rass
+
+rass.0090 = {
+    hidden = yes
+    immediate = {
+        remove_character_flag = rass_check_pending
+        if = {
+            limit = { is_ai = no rass_has_orders = yes }
+            if = { limit = { has_character_flag = rass_control } rass_issue_control = yes }
+            if = { limit = { has_character_flag = rass_prosperity } rass_issue_prosperity = yes }
+            if = { limit = { has_character_flag = rass_culture } rass_issue_culture = yes }
+            if = { limit = { has_character_flag = rass_faith } rass_issue_faith = yes }
+            rass_schedule = yes
+        }
+        else = { rass_clear_orders = yes }
+    }
+}
+
+rass.0001 = {
+    type = character_event
+    title = rass_home_title
+    theme = realm
+    override_background = { reference = council_chamber }
+    left_portrait = { character = root animation = thinking }
+    right_portrait = {
+        trigger = { exists = cp:councillor_chancellor }
+        character = cp:councillor_chancellor
+        animation = personality_rational
+    }
+    desc = {
+        desc = rass_home_desc
+        first_valid = {
+            triggered_desc = { trigger = { rass_can_issue = no } desc = rass_suspended }
+            triggered_desc = { trigger = { rass_has_orders = yes } desc = rass_watching }
+            desc = rass_standby
+        }
+    }
+    option = {
+        name = rass_open_marshal
+        hidden_effect = {
+            trigger_event = { id = rass.0002 }
+        }
+    }
+    option = {
+        name = rass_open_steward
+        hidden_effect = {
+            trigger_event = { id = rass.0003 }
+        }
+    }
+    option = {
+        name = rass_open_chaplain
+        hidden_effect = {
+            trigger_event = { id = rass.0004 }
+        }
+    }
+    option = {
+        name = rass_settings
+        hidden_effect = {
+            trigger_event = { id = rass.0005 }
+        }
+    }
+    option = {
+        name = rass_close
+        timeout_option = yes
+    }
+}
+
+rass.0002 = {
+    type = character_event
+    title = rass_marshal_title
+    theme = martial
+    override_background = { reference = armory }
+    left_portrait = { character = root animation = thinking }
+    right_portrait = {
+        trigger = { exists = cp:councillor_marshal }
+        character = cp:councillor_marshal
+        animation = personality_rational
+    }
+    immediate = {
+        rass_find_control = yes
+    }
+    desc = {
+        desc = rass_marshal_desc
+        first_valid = {
+            triggered_desc = { trigger = { rass_can_issue = no } desc = rass_suspended }
+            triggered_desc = { trigger = { NOT = { exists = cp:councillor_marshal } } desc = rass_vacant }
+            triggered_desc = { trigger = { scope:councillor = { is_performing_council_task = task_increase_control } } desc = rass_control_progress }
+            triggered_desc = { trigger = { rass_marshal_ready = no } desc = rass_busy }
+            desc = rass_available
+        }
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:rass_control_pick } desc = rass_control_preview }
+            desc = rass_control_none
+        }
+    }
+    option = {
+        name = rass_enable_control
+        trigger = { NOT = { has_character_flag = rass_control } }
+        custom_tooltip = rass_enable_tip
+        hidden_effect = {
+            add_character_flag = rass_control
+            rass_issue_control = yes
+            rass_schedule = yes
+            trigger_event = { id = rass.0001 }
+        }
+    }
+    option = {
+        name = rass_once_control
+        trigger = { NOR = { has_character_flag = rass_control } rass_marshal_ready = yes exists = scope:rass_control_pick }
+        custom_tooltip = rass_once_tip
+        hidden_effect = {
+            rass_issue_control = yes
+            trigger_event = { id = rass.0001 }
+        }
+    }
+    option = {
+        name = rass_disable
+        trigger = { OR = { has_character_flag = rass_control } }
+        custom_tooltip = rass_disable_tip
+        hidden_effect = {
+            remove_character_flag = rass_control
+            trigger_event = { id = rass.0001 }
+        }
+    }
+    option = {
+        name = rass_back
+        timeout_option = yes
+        hidden_effect = {
+            trigger_event = { id = rass.0001 }
+        }
+    }
+}
+
+rass.0003 = {
+    type = character_event
+    title = rass_steward_title
+    theme = stewardship
+    override_background = { reference = market }
+    left_portrait = { character = root animation = thinking }
+    right_portrait = {
+        trigger = { exists = cp:councillor_steward }
+        character = cp:councillor_steward
+        animation = personality_rational
+    }
+    immediate = {
+        rass_find_prosperity = yes
+        rass_find_culture = yes
+    }
+    desc = {
+        desc = rass_steward_desc
+        first_valid = {
+            triggered_desc = { trigger = { rass_can_issue = no } desc = rass_suspended }
+            triggered_desc = { trigger = { NOT = { exists = cp:councillor_steward } } desc = rass_vacant }
+            triggered_desc = { trigger = { scope:councillor = { is_performing_council_task = task_develop_county } } desc = rass_prosperity_progress }
+            triggered_desc = { trigger = { scope:councillor = { is_performing_council_task = task_promote_culture } } desc = rass_culture_progress }
+            triggered_desc = { trigger = { rass_steward_ready = no } desc = rass_busy }
+            desc = rass_available
+        }
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:rass_prosperity_pick } desc = rass_prosperity_preview }
+            desc = rass_prosperity_none
+        }
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:rass_culture_pick } desc = rass_culture_preview }
+            desc = rass_culture_none
+        }
+    }
+    option = {
+        name = rass_enable_prosperity
+        trigger = { NOT = { has_character_flag = rass_prosperity } }
+        custom_tooltip = rass_steward_tip
+        hidden_effect = {
+            remove_character_flag = rass_culture
+            add_character_flag = rass_prosperity
+            rass_issue_prosperity = yes
+            rass_schedule = yes
+            trigger_event = { id = rass.0001 }
+        }
+    }
+    option = {
+        name = rass_enable_culture
+        trigger = { NOT = { has_character_flag = rass_culture } }
+        custom_tooltip = rass_steward_tip
+        hidden_effect = {
+            remove_character_flag = rass_prosperity
+            add_character_flag = rass_culture
+            rass_issue_culture = yes
+            rass_schedule = yes
+            trigger_event = { id = rass.0001 }
+        }
+    }
+    option = {
+        name = rass_once_prosperity
+        trigger = { NOR = { has_character_flag = rass_prosperity has_character_flag = rass_culture } rass_steward_ready = yes exists = scope:rass_prosperity_pick }
+        custom_tooltip = rass_once_tip
+        hidden_effect = {
+            rass_issue_prosperity = yes
+            trigger_event = { id = rass.0001 }
+        }
+    }
+    option = {
+        name = rass_once_culture
+        trigger = { NOR = { has_character_flag = rass_prosperity has_character_flag = rass_culture } rass_steward_ready = yes exists = scope:rass_culture_pick }
+        custom_tooltip = rass_once_tip
+        hidden_effect = {
+            rass_issue_culture = yes
+            trigger_event = { id = rass.0001 }
+        }
+    }
+    option = {
+        name = rass_disable
+        trigger = { OR = { has_character_flag = rass_prosperity has_character_flag = rass_culture } }
+        custom_tooltip = rass_disable_tip
+        hidden_effect = {
+            remove_character_flag = rass_prosperity
+            remove_character_flag = rass_culture
+            trigger_event = { id = rass.0001 }
+        }
+    }
+    option = {
+        name = rass_back
+        timeout_option = yes
+        hidden_effect = {
+            trigger_event = { id = rass.0001 }
+        }
+    }
+}
+
+rass.0004 = {
+    type = character_event
+    title = rass_chaplain_title
+    theme = faith
+    override_background = { reference = temple }
+    left_portrait = { character = root animation = thinking }
+    right_portrait = {
+        trigger = { exists = cp:councillor_court_chaplain }
+        character = cp:councillor_court_chaplain
+        animation = personality_rational
+    }
+    immediate = {
+        rass_find_faith = yes
+    }
+    desc = {
+        desc = rass_chaplain_desc
+        first_valid = {
+            triggered_desc = { trigger = { rass_can_issue = no } desc = rass_suspended }
+            triggered_desc = { trigger = { NOT = { exists = cp:councillor_court_chaplain } } desc = rass_vacant }
+            triggered_desc = { trigger = { scope:councillor = { rite != root.rite } } desc = rass_other_rite }
+            triggered_desc = { trigger = { scope:councillor = { is_performing_council_task = task_conversion } } desc = rass_faith_progress }
+            triggered_desc = { trigger = { rass_chaplain_ready = no } desc = rass_busy }
+            desc = rass_available
+        }
+        first_valid = {
+            triggered_desc = { trigger = { exists = scope:rass_faith_pick } desc = rass_faith_preview }
+            desc = rass_faith_none
+        }
+    }
+    option = {
+        name = rass_enable_faith
+        trigger = { NOT = { has_character_flag = rass_faith } }
+        custom_tooltip = rass_enable_tip
+        hidden_effect = {
+            add_character_flag = rass_faith
+            rass_issue_faith = yes
+            rass_schedule = yes
+            trigger_event = { id = rass.0001 }
+        }
+    }
+    option = {
+        name = rass_once_faith
+        trigger = { NOR = { has_character_flag = rass_faith } rass_chaplain_ready = yes exists = scope:rass_faith_pick }
+        custom_tooltip = rass_once_tip
+        hidden_effect = {
+            rass_issue_faith = yes
+            trigger_event = { id = rass.0001 }
+        }
+    }
+    option = {
+        name = rass_disable
+        trigger = { OR = { has_character_flag = rass_faith } }
+        custom_tooltip = rass_disable_tip
+        hidden_effect = {
+            remove_character_flag = rass_faith
+            trigger_event = { id = rass.0001 }
+        }
+    }
+    option = {
+        name = rass_back
+        timeout_option = yes
+        hidden_effect = {
+            trigger_event = { id = rass.0001 }
+        }
+    }
+}
+
+rass.0005 = {
+    type = character_event
+    title = rass_settings_title
+    theme = diplomacy
+    override_background = { reference = study }
+    left_portrait = { character = root animation = thinking }
+    right_portrait = {
+        trigger = { exists = cp:councillor_chancellor }
+        character = cp:councillor_chancellor
+        animation = personality_rational
+    }
+    desc = {
+        desc = rass_settings_desc
+    }
+    option = {
+        name = rass_capital
+        trigger = { NOT = { has_character_flag = rass_capital_first } }
+        hidden_effect = {
+            add_character_flag = rass_capital_first
+            trigger_event = { id = rass.0005 }
+        }
+    }
+    option = {
+        name = rass_need
+        trigger = { has_character_flag = rass_capital_first }
+        hidden_effect = {
+            remove_character_flag = rass_capital_first
+            trigger_event = { id = rass.0005 }
+        }
+    }
+    option = {
+        name = rass_enable_reports
+        trigger = { NOT = { has_character_flag = rass_reports } }
+        hidden_effect = {
+            add_character_flag = rass_reports
+            trigger_event = { id = rass.0005 }
+        }
+    }
+    option = {
+        name = rass_disable_reports
+        trigger = { has_character_flag = rass_reports }
+        hidden_effect = {
+            remove_character_flag = rass_reports
+            trigger_event = { id = rass.0005 }
+        }
+    }
+    option = {
+        name = rass_stop
+        trigger = { rass_has_orders = yes }
+        custom_tooltip = rass_disable_tip
+        hidden_effect = {
+            rass_clear_orders = yes
+            trigger_event = { id = rass.0001 }
+        }
+    }
+    option = {
+        name = rass_back
+        timeout_option = yes
+        hidden_effect = {
+            trigger_event = { id = rass.0001 }
+        }
+    }
+}

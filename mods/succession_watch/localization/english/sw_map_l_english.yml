@@ -1,0 +1,6 @@
+﻿l_english:
+ sw_map_heading: "Inheritance of personal counties"
+ sw_map_n: "N"
+ sw_map_legend: "#P Player heir#!     #mixed_value Junior heir#!     #N Split risk#!     #weak Unknown#!"
+ sw_map_guide: "Select a shield to centre the camera. Nearby counties may overlap."
+ sw_map_tooltip: "#T [Title.GetNameNoTooltip|U]#!\n[Title.GetHeir.GetUINameNoTooltip]\n#I Click to locate this county#!"

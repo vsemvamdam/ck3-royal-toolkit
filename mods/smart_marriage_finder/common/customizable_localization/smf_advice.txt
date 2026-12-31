@@ -1,0 +1,25 @@
+﻿SmfSpecialty = {
+    type = character
+    text = { trigger = { highest_skill = stewardship } localization_key = smf_steward }
+    text = { trigger = { highest_skill = diplomacy } localization_key = smf_diplomat }
+    text = { trigger = { highest_skill = martial } localization_key = smf_marshal }
+    text = { trigger = { highest_skill = intrigue } localization_key = smf_spy }
+    text = { trigger = { always = yes } localization_key = smf_scholar }
+}
+
+SmfLegacy = {
+    type = character
+    text = { trigger = { num_of_bad_genetic_traits > 0 } localization_key = smf_caution }
+    text = { trigger = { num_of_good_genetic_traits > 1 } localization_key = smf_multiple }
+    text = { trigger = { num_of_good_genetic_traits > 0 } localization_key = smf_positive }
+    text = { trigger = { always = yes } localization_key = smf_plain }
+}
+
+SmfClaimTier = {
+    type = character
+    text = { trigger = { any_claim = { tier >= tier_empire } } localization_key = smf_empire }
+    text = { trigger = { any_claim = { tier = tier_kingdom } } localization_key = smf_kingdom }
+    text = { trigger = { any_claim = { tier = tier_duchy } } localization_key = smf_duchy }
+    text = { trigger = { any_claim = { tier = tier_county } } localization_key = smf_county }
+    text = { trigger = { always = yes } localization_key = smf_none }
+}
